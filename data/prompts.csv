@@ -1,0 +1,274 @@
+id,prompt,task,tier,source,template_group
+P001,Which planet has the shortest year?,factual_qa,simple,synthetic,candidate_p001
+P002,Why do Greenland and Africa look closer in size on a Mercator map than on a globe?,factual_qa,medium,synthetic,candidate_p002
+P003,"Two catalogs list a site's opening as 1898 and 1901. Their notes say construction started in 1897, repairs ended in 1900 and certification came in 1901. Develop a source-checking plan that could reconcile the entries and state what can safely be claimed now.",factual_qa,complex,synthetic,candidate_p003
+P004,Define a primary key in one sentence.,definition,simple,synthetic,candidate_p004
+P005,Explain what a checksum detects and describe one error it might miss.,definition,medium,synthetic,candidate_p005
+P006,"Define linearizability for a replicated key-value store and classify a history where a completed write is followed by a stale replica read, including what changes if the operations overlap.",definition,complex,synthetic,candidate_p006
+P007,Calculate 15 multiplied by 8.,math,simple,synthetic,candidate_p007
+P008,A recipe for six needs 420 grams of flour. Scale it to nine servings and divide the amount among three equal batches.,math,medium,synthetic,candidate_p008
+P009,Derive the expected waiting time for HTH in fair coin flips.,math,complex,synthetic,candidate_p009
+P010,"If every oak is a tree and this plant is an oak, is it a tree?",logic,simple,synthetic,candidate_p010
+P011,"Amy arrives before Ben, Dan arrives before Amy and Cara arrives after Ben. List the arrival order and explain whether it is forced.",logic,medium,synthetic,candidate_p011
+P012,Prove or refute the finite version of Hall's marriage theorem.,logic,complex,synthetic,candidate_p012
+P013,"In Python, what method adds one item to the end of a list?",programming,simple,synthetic,candidate_p013
+P014,Write a Python function that removes duplicate strings while preserving the first appearance. Include a tiny example.,programming,medium,synthetic,candidate_p014
+P015,Merge k lazy sorted iterators stably in O(k) extra space.,programming,complex,synthetic,candidate_p015
+P016,What does CPU stand for?,factual_qa,simple,synthetic,candidate_p016
+P017,"Where is most of the iron in the human body found, and what role does it play there?",factual_qa,medium,synthetic,candidate_p017
+P018,Who gets credit for an invention when the patent and first working prototype point to different people? Draft museum attribution criteria.,factual_qa,complex,synthetic,candidate_p018
+P019,"This weather station lists air temperature from a thermometer, humidity from a hygrometer, wind speed from an anemometer and pressure from another instrument. What is that last instrument called?",factual_qa,simple,synthetic,candidate_p019
+P020,"What temperature scale uses absolute zero as its zero point, and how do its intervals relate to Celsius?",factual_qa,medium,synthetic,candidate_p020
+P021,"Explain how you would verify that two temperature records set decades apart are comparable when station coordinates, instrument shielding and observation times changed.",factual_qa,complex,synthetic,candidate_p021
+P022,Name the largest ocean on Earth.,factual_qa,simple,synthetic,candidate_p022
+P023,What part of a tree trunk carries water upward and why are its cells suited to that job?,factual_qa,medium,synthetic,candidate_p023
+P024,"An interactive exhibit reports two different species counts for a wetland. One survey records all sightings, the other only verified breeding species. Explain how to reconcile the public claims, document uncertainty and keep future counts comparable.",factual_qa,complex,synthetic,candidate_p024
+P025,"In the international Morse alphabet, what letter is represented by three dots? Please give me the single letter for a printable reference card.",factual_qa,simple,synthetic,candidate_p025
+P026,What is the purpose of the leap day and how does the Gregorian calendar decide which century years receive one?,factual_qa,medium,synthetic,candidate_p026
+P027,A historical travel diary quotes arrival times before a region adopted a common time standard. How could you establish the event order when towns used local solar time and a later editor silently converted some entries?,factual_qa,complex,synthetic,candidate_p027
+P028,Which direction does a compass's north-seeking end usually point?,factual_qa,simple,synthetic,candidate_p028
+P029,How do the units on a nautical chart relate to latitude and why is the relationship useful to navigators?,factual_qa,medium,synthetic,candidate_p029
+P030,"Compare the factual claims you can make about historical sea level from tide gauges, mapped shorelines and sediment cores. Explain which discrepancies could come from land movement and how you would cross-check the records.",factual_qa,complex,synthetic,candidate_p030
+P031,What is the chemical symbol for sodium?,factual_qa,simple,synthetic,candidate_p031
+P032,"Explain why the oxygen percentage is slightly lower in humid air than in dry air, assuming the same pressure.",factual_qa,medium,synthetic,candidate_p032
+P033,How would you establish a fossil range extension if both its dating and species identification are uncertain?,factual_qa,complex,synthetic,candidate_p033
+P034,What does perimeter mean?,definition,simple,synthetic,candidate_p034
+P035,Explain opportunity cost using the choice between an afternoon shift and a free concert.,definition,medium,synthetic,candidate_p035
+P036,Define the estimands for a policy that affects people who opt in and also affects their neighbors. Explain when a treatment effect for participants differs from the whole-population policy effect.,definition,complex,synthetic,candidate_p036
+P037,What is an acronym?,definition,simple,synthetic,candidate_p037
+P038,Explain sampling bias with an example from a survey handed out only at a train station.,definition,medium,synthetic,candidate_p038
+P039,Distinguish differential privacy guarantees for a single record from guarantees for an entire household when the number of household records is variable and a system publishes several statistics.,definition,complex,synthetic,candidate_p039
+P040,Give a plain-language definition of evaporation.,definition,simple,synthetic,candidate_p040
+P041,Why do thermostats use different on and off temperatures?,definition,medium,synthetic,candidate_p041
+P042,"Specify the meaning of availability for an application with read-only fallback, partial regional outages and delayed writes. Include a denominator, reporting windows and rules for concurrent incidents.",definition,complex,synthetic,candidate_p042
+P043,"In a short glossary entry for people reading an apartment listing for the first time, explain what the term furnished normally means.",definition,simple,synthetic,candidate_p043
+P044,Define a sunk cost and explain why it should be treated differently from the remaining cost of a project.,definition,medium,synthetic,candidate_p044
+P045,Formulate a precise definition of fairness for a shared queue when jobs vary in processing time and some users submit under multiple accounts. Identify incompatible interpretations and test them on an example.,definition,complex,synthetic,candidate_p045
+P046,What is a rectangle?,definition,simple,synthetic,candidate_p046
+P047,Explain the distinction between a parameter and a statistic using a sample of plant heights.,definition,medium,synthetic,candidate_p047
+P048,"Define exactly-once processing for events in a pipeline with retries, database updates and email side effects. State which claims can be made independently at each boundary.",definition,complex,synthetic,candidate_p048
+P049,What is latency in computing?,definition,simple,synthetic,candidate_p049
+P050,What does it mean for two events to be independent? Illustrate with one example of dependence.,definition,medium,synthetic,candidate_p050
+P051,When does SQL projection preserve an equivalent result under bag semantics? Give a counterexample involving NULL.,definition,complex,synthetic,candidate_p051
+P052,What is one quarter of 80?,math,simple,synthetic,candidate_p052
+P053,"Apply 25% off a $120 coat, then 8% tax. What's the total?",math,medium,synthetic,candidate_p053
+P054,Find all real values of a for which the polynomial x^4 - 2a x^2 + a has four distinct real roots. Justify what happens at the boundaries.,math,complex,synthetic,candidate_p054
+P055,Round 13.68 to the nearest integer.,math,simple,synthetic,candidate_p055
+P056,A cyclist travels 12 km at 16 km/h and 12 km at 24 km/h. What is the average speed for the ride?,math,medium,synthetic,candidate_p056
+P057,"Prove that among any n+1 distinct integers from 1 through 2n, one divides another. Show how the argument exposes exactly where the bound comes from.",math,complex,synthetic,candidate_p057
+P058,"The drawing lists a slot width of 3 cm, a plate thickness of 4 mm, and a hole diameter of 8 mm. The order form needs the slot width in millimeters. What should I enter?",math,simple,synthetic,candidate_p058
+P059,Find the area of a rectangular garden 8 m by 5 m after excluding a 1 m border inside all four sides.,math,medium,synthetic,candidate_p059
+P060,"A triangular distribution has minimum 0, maximum 12 and mode 4. Derive its median and compare it with the median after conditioning on values below 8.",math,complex,synthetic,candidate_p060
+P061,"On the queue display Bob has ticket 34 and the receptionist calls the next consecutive ticket. We are only checking the ticket number, since skipped numbers and priority tickets are tracked elsewhere. Which number follows 34?",math,simple,synthetic,candidate_p061
+P062,Solve 3(x - 2) = 2x + 7 and show how substituting checks your answer.,math,medium,synthetic,candidate_p062
+P063,"A portfolio has three projects with success probabilities 0.4, 0.6 and 0.7. Find tight bounds on the chance that at least two succeed without assuming independence, and construct dependence examples attaining the bounds.",math,complex,synthetic,candidate_p063
+P064,Two packages contain 7 bookmarks each. I plan to use every bookmark as a prize and keep the packages out of the count. How many prizes does that make?,math,simple,synthetic,candidate_p064
+P065,Find how many minutes past 3 o'clock the hour and minute hands first overlap.,math,medium,synthetic,candidate_p065
+P066,Characterize when an integer is a sum of two consecutive positive integers and extend the analysis to a sum of an arbitrary fixed number of consecutive positive integers.,math,complex,synthetic,candidate_p066
+P067,Convert 90 minutes to hours.,math,simple,synthetic,candidate_p067
+P068,One pipe fills a tank in four hours and a drain empties it in six. How long with both open?,math,medium,synthetic,candidate_p068
+P069,Are four permutation matrices enough to express every 3 by 3 doubly stochastic matrix? Prove your answer.,math,complex,synthetic,candidate_p069
+P070,Which statement contradicts 'all boxes are empty': 'one box contains a book' or 'one box has a lid'?,logic,simple,synthetic,candidate_p070
+P071,"A, B and C each tell the truth or lie. A says B lies. B says C lies. C says A and B differ. Determine every consistent assignment.",logic,medium,synthetic,candidate_p071
+P072,Give a decision tree that distinguishes one heavier marble among 12 visually identical marbles in the fewest balance-scale weighings. Prove the minimum and then examine the effect of allowing the odd marble to be lighter.,logic,complex,synthetic,candidate_p072
+P073,Is 'some dogs are brown' enough to conclude that every dog is brown?,logic,simple,synthetic,candidate_p073
+P074,"The library rejects renewals if a book is reserved or there is a fine. Using AND and NOT, write the condition for accepting a renewal, then apply it to a borrower with no fine whose book is reserved.",logic,medium,synthetic,candidate_p074
+P075,Prove whether all finite directed acyclic graphs admit a unique topological ordering exactly when every consecutive pair in one topological ordering is connected by a directed edge.,logic,complex,synthetic,candidate_p075
+P076,"During a game, the only rule for unlocking a cabinet is that you must have both a blue card and a yellow card. You have a blue card and no yellow card. Can you unlock it?",logic,simple,synthetic,candidate_p076
+P077,"Four cards show A, D, 4 and 7. Each has a letter on one side and a number on the other. Which must be turned to test whether every vowel has an even number on the back?",logic,medium,synthetic,candidate_p077
+P078,Determine whether a consistent set of propositional clauses can have every variable forced by the formula while unit propagation alone forces none. Prove your answer and give a smallest example for your stated size metric.,logic,complex,synthetic,candidate_p078
+P079,Does 'P and Q' hold when P is true and Q is false?,logic,simple,synthetic,candidate_p079
+P080,"Assuming all students chose art or music or both, show why adding the two class counts alone can overcount the students.",logic,medium,synthetic,candidate_p080
+P081,Construct a voting example in which three groups each have transitive preferences but pairwise majority cycles. Then determine under what single-peaked restriction the same candidates could avoid the cycle.,logic,complex,synthetic,candidate_p081
+P082,"If Tuesday comes after Monday, which of those two days comes first?",logic,simple,synthetic,candidate_p082
+P083,"Three lockers are labeled apples, pears and mixed, and all labels are wrong. How can one fruit draw establish all labels?",logic,medium,synthetic,candidate_p083
+P084,"On a path, each speaker says exactly one adjacent speaker is truthful. Enumerate the consistent assignments for arbitrary path length.",logic,complex,synthetic,candidate_p084
+P085,Can 'at least two' include exactly two?,logic,simple,synthetic,candidate_p085
+P086,"Only ticket holders can enter. Sam entered. What follows if the rule was enforced, and why does the reverse inference fail?",logic,medium,synthetic,candidate_p086
+P087,Give a proof or counterexample to the claim that every implication between conjunctions of Horn clauses can be decided by inspecting their positive conclusions alone.,logic,complex,synthetic,candidate_p087
+P088,I'm updating a Python status message that reports the size of the current cart. The cart is already stored as a list called items; the number of units per item is stored elsewhere. Which expression gives the number of list entries?,programming,simple,synthetic,contrast_b_cart_count
+P089,"Implement a function returning the first repeated value in a list, with None when nothing repeats.",programming,medium,synthetic,candidate_p089
+P090,Maintain union length online as intervals with arbitrary real endpoints are inserted. What bounds can your structure guarantee?,programming,complex,synthetic,candidate_p090
+P091,Give one Python statement that assigns the integer 9 to score.,programming,simple,synthetic,candidate_p091
+P092,Read a UTF-8 file line by line and count nonblank lines in Python. Explain how the file gets closed.,programming,medium,synthetic,candidate_p092
+P093,"Write a streaming CSV-to-JSON converter that enforces a fixed schema, reports source row locations for multiline records and never publishes a partial output when an error occurs late.",programming,complex,synthetic,candidate_p093
+P094,What literal represents an empty list in Python?,programming,simple,synthetic,candidate_p094
+P095,Write a small JavaScript function that groups items by category while preserving their order within each category.,programming,medium,synthetic,candidate_p095
+P096,"How can a paginated iterator give ordered, duplicate-free results across retries with only one page of memory? State its upstream assumptions.",programming,complex,synthetic,candidate_p096
+P097,Our Python reader loads a nonempty list called temperatures in the order the sensors reported their readings. We need the earliest recorded value for a chart annotation; sorting the readings would change that order. Give the indexing expression.,programming,simple,synthetic,candidate_p097
+P098,"Given the cart quantities as a list, return the second largest distinct number, or None if none exists.",programming,medium,synthetic,contrast_b_cart_count
+P099,Answer offline graph connectivity queries with edge insertions and deletions using rollback. What invariants make it correct?,programming,complex,synthetic,candidate_p099
+P100,Compare # and // as Python single-line comment markers. Which one actually starts the comment?,programming,simple,synthetic,candidate_p100
+P101,"Write a parameterized SQL query that counts each customer's orders, including customers with zero orders.",programming,medium,synthetic,candidate_p101
+P102,"Given the cart quantities as a stream, report the exact rolling median over the last N arrivals. Handle duplicates and explain how to keep memory bounded when old entries expire.",programming,complex,synthetic,contrast_b_cart_count
+P103,Write a Python expression that tests whether n is even.,programming,simple,synthetic,candidate_p103
+P104,Generate all pairs of indices for values in a list whose sum equals a target. Handle repeated values and avoid repeated index pairs.,programming,medium,synthetic,candidate_p104
+P105,Build a bounded-memory external sort for variable-length records with a stable tie policy. Specify how interrupted runs are recovered and why the final order matches a stable in-memory sort.,programming,complex,synthetic,candidate_p105
+P106,Which bracket is missing in the Python expression len(items?,debugging,simple,synthetic,candidate_p106
+P107,A Python function changes a list it receives as an argument. Explain why the caller sees the change and give an approach that avoids it.,debugging,medium,synthetic,candidate_p107
+P108,An import retries after a partial commit and another worker reads the same file. How can I diagnose which duplicate rows came from retries?,debugging,complex,synthetic,candidate_p108
+P109,A log says 'file not found' for colors.txt. Which filename is missing?,debugging,simple,synthetic,candidate_p109
+P110,"Diagnose why a loop with range(1, 5) prints only four numbers and change it so it prints 1 through 5.",debugging,medium,synthetic,candidate_p110
+P111,"Investigate stale reads after automatic database failover even though writes received success responses. Separate plausible client, replication and cache causes using observable evidence and state the consistency impact of each remedy.",debugging,complex,synthetic,candidate_p111
+P112,"In pritn('hi'), which Python name looks misspelled?",debugging,simple,synthetic,candidate_p112
+P113,A function parameter defaults to an empty list and later calls see earlier entries. Explain the cause and provide a safe rewrite.,debugging,medium,synthetic,candidate_p113
+P114,How can we repair a report that mixes naive timestamps and offset-aware timestamps at the daylight-saving fallback?,debugging,complex,synthetic,local_time_fold
+P115,"Given the line total = 4 / 0, identify the invalid divisor.",debugging,simple,synthetic,candidate_p115
+P116,Explain why modifying the dictionary size during iteration raises an error and show a safe way to remove inactive keys.,debugging,medium,synthetic,candidate_p116
+P117,A concurrent cache uses a version counter and optimistic updates. Two requests observe correct versions but one overwrites a newer value. Trace how wraparound or eviction could cause the behavior and design diagnostics separating those hypotheses.,debugging,complex,synthetic,candidate_p117
+P118,Diagnose this failed conversion by naming the exception class in the log: ValueError: invalid literal for int() with base 10: 'cat'. We have already checked the input and do not need a code fix.,debugging,simple,synthetic,candidate_p118
+P119,A unit test passes alone and fails after another test touches an environment variable. How would you isolate the tests and confirm the diagnosis?,debugging,medium,synthetic,candidate_p119
+P120,Diagnose why a periodic report has correct totals individually by region but double-counts totals globally after an organization hierarchy changed. Include queries that could show join duplication versus incompatible snapshots.,debugging,complex,synthetic,candidate_p120
+P121,What character ends the header of a Python if statement?,debugging,simple,synthetic,candidate_p121
+P122,"When a CSV reader is given only the filename without a folder, file lookup succeeds from the project root but fails from a subdirectory. Explain why and propose a portable fix.",debugging,medium,synthetic,candidate_p122
+P123,Find a minimal race that causes task cancellation to release a shared resource while a background operation still uses it. Provide a repair and an automated test that does not depend on sleep timings.,debugging,complex,synthetic,candidate_p123
+P124,Does int('cat') succeed? Give the reason in one sentence.,debugging,simple,synthetic,candidate_p124
+P125,"Why might sorting the strings 2, 11 and 3 alphabetically produce a different order than sorting their numeric values?",debugging,medium,synthetic,candidate_p125
+P126,"Tail latency spikes under steady mean CPU. Which measurements separate local saturation, lock queues and retry amplification?",debugging,complex,synthetic,candidate_p126
+P127,Summarize in two words: 'The office is closed.',summarization,simple,synthetic,candidate_p127
+P128,"Summarize the decision and action items: 'We planned to meet Friday. Mina cannot attend. The group chose Monday instead, and Kai will book a room.'",summarization,medium,synthetic,candidate_p128
+P129,"The school trial recorded fewer late arrivals after shifting first period by 20 minutes, but the comparison school changed its bus schedule. Write a short board briefing separating observations, causal uncertainty, family trade-offs and the evidence worth gathering before expansion.",summarization,complex,synthetic,candidate_p129
+P130,"The scoreboard shows North 2, South 2. Commentary says North was ahead at halftime, South equalized near the end and neither scored again. Condense the final result to one word for the match log.",summarization,simple,synthetic,candidate_p130
+P131,Summarize this as a neutral FAQ answer: 'Renewals are free before the deadline. Late renewals incur a fee. Books reserved by another reader cannot be renewed.',summarization,medium,synthetic,candidate_p131
+P132,"Write two summaries, one for executives and one for technicians, from these notes: an import slowed from 12 to 48 minutes, retries quadrupled, input size rose 30 percent and rollback restored duration. Explain what can be concluded and preserve relevant uncertainty in both.",summarization,complex,synthetic,candidate_p132
+P133,Give a short heading for 'Students raised money for the library.',summarization,simple,synthetic,candidate_p133
+P134,"Summarize this in two bullets, separating the complaint from the response: 'Residents say the new pickup route is noisy. The city says it will monitor the route for a month.'",summarization,medium,synthetic,candidate_p134
+P135,Summarize a disagreement between survey estimates of turnout at 55 percent with a 4-point margin and an administrative count at 48 percent that excludes provisional ballots. Write the result for a public notice with caveats and no unsupported ordering of accuracy.,summarization,complex,synthetic,candidate_p135
+P136,State the result in a few words: 'The council voted 7 to 0 to adopt the measure.',summarization,simple,synthetic,candidate_p136
+P137,Shorten this notice: 'Reserve tables for up to two hours; unclaimed bookings expire after 15 minutes.',summarization,medium,synthetic,candidate_p137
+P138,"Prepare an incident summary from these observations: three clients timed out, the queue rose for ten minutes, the app kept accepting work, and a restart cleared the queue but lost two unconfirmed jobs. Distinguish symptoms, actions and unresolved causes and tailor the summary to customers and maintainers.",summarization,complex,synthetic,candidate_p138
+P139,The announcement reads 'Our team will deliver the new chairs on Tuesday morning before the first meeting begins.' Summarize it by naming the day only.,summarization,simple,synthetic,candidate_p139
+P140,Pull out the timeline and responsibility: 'The first coat dried overnight. A leak appeared in the morning. Facilities will fix the leak before the painter applies the next coat.',summarization,medium,synthetic,candidate_p140
+P141,Compare summaries of a field trial where yield increased on irrigated plots and fell on dry plots while overall yield rose due to unequal plot sizes. Produce a joint summary that avoids reversing the subgroup findings and identifies a decision for each grower.,summarization,complex,synthetic,candidate_p141
+P142,"Tracking log: accepted Monday, left the depot Tuesday, expected Thursday, delivered Friday. The recipient signed for it and reported no damage. Give the delivery timing status in two words.",summarization,simple,synthetic,candidate_p142
+P143,Rewrite these notes as a concise update for parents: 'Practice moves indoors when it rains. The pickup spot remains the north gate. Indoor practice finishes ten minutes earlier.',summarization,medium,synthetic,candidate_p143
+P144,"Synthesize a product choice memo from: Option A is cheaper today but has a one-year support horizon. Option B costs triple but has a five-year support promise and requires training. Option C reuses current equipment, but spare parts are scarce. Preserve conditional conclusions and recommend what to verify first.",summarization,complex,synthetic,candidate_p144
+P145,Give a three-word summary of 'The lights were turned off.',summarization,simple,synthetic,candidate_p145
+P146,"Extract the key policy and exception: 'Visitors must book ahead on weekends. On weekdays they can walk in, except during scheduled maintenance.'",summarization,medium,synthetic,candidate_p146
+P147,"Summarize this pilot for a reader deciding whether to repeat it: 80 volunteered, 30 completed both surveys, completers improved by two points and noncompleters had lower baseline scores. Explain how the missing observations could change interpretation and prioritize follow-up measurements.",summarization,complex,synthetic,survey_missingness
+P148,Convert hello to uppercase.,transformation,simple,synthetic,candidate_p148
+P149,Make 'Send the form today or we reject it' sound professional without changing the deadline.,transformation,medium,synthetic,candidate_p149
+P150,"Rewrite a refund policy for a public checkout page and a support playbook. Preserve the interactions between a 14-day request window, a defective-item exception and store credit for purchases made with gift cards. Identify any policy combinations that require clarification.",transformation,complex,synthetic,refund_rules
+P151,Change 'the cat sleeps' to past tense.,transformation,simple,synthetic,candidate_p151
+P152,Convert 'Mara mailed the envelope after she signed it' into passive voice while preserving the event order.,transformation,medium,synthetic,candidate_p152
+P153,"Translate this policy into a decision tree and plain-language copy: returns within 30 days need a receipt, gifts can use a lookup code, opened appliances qualify only when faulty and hazardous items use a separate intake process. Cover collisions and unknown inputs.",transformation,complex,synthetic,refund_rules
+P154,Turn 'RED blue Green' into lowercase.,transformation,simple,synthetic,candidate_p154
+P155,Rewrite this paragraph at a beginner reading level: 'The device enters standby following a period of inactivity to reduce its electricity consumption.',transformation,medium,synthetic,candidate_p155
+P156,"The late-slot email says bookings close Friday at 18:00 UTC, eligibility is checked on confirmation and exceptions go to support. The portal says pending bookings hold no seat. Write aligned SMS and email copy that preserves these dependencies and flag anything a late applicant could still misread.",transformation,complex,synthetic,candidate_p156
+P157,Spell out the number 12 in English.,transformation,simple,synthetic,candidate_p157
+P158,"Rewrite the instructions 'scan your badge, choose a room, then accept the terms' as a numbered checklist with a single action per step.",transformation,medium,synthetic,candidate_p158
+P159,"Convert an event feed with local dates, ambiguous fold times, timezone offsets and duplicate identifiers to a canonical format that can be reversed. Define how to preserve uncertainty and map conflicts without losing original fields.",transformation,complex,synthetic,local_time_fold
+P160,For my label printer I need to copy only the first letter of the word Meadow. Please retain the letter's original uppercase form and provide just that character.,transformation,simple,synthetic,candidate_p160
+P161,"Convert 'Meet 3 June at 16:30 and 7 June at 09:00' into two ISO-style date-time strings for 2027, with no assumed time zone.",transformation,medium,synthetic,candidate_p161
+P162,"Old handbook: claim expenses within 30 days. New handbook: UK claims close 10 days after month-end and pending approvals carry over. Draft unified wording covering UK and other staff, and identify the transition case the policy leaves unresolved.",transformation,complex,synthetic,candidate_p162
+P163,Replace spaces with underscores in 'summer reading list'.,transformation,simple,synthetic,candidate_p163
+P164,"Adapt 'The new network is operational, but two printers still need updates' for a brief message to office staff that includes what they can use now.",transformation,medium,synthetic,candidate_p164
+P165,"Turn the accessibility trade-offs between DOM order, keyboard order and responsive visual order into testable layout requirements.",transformation,complex,synthetic,candidate_p165
+P166,Reverse the three letters in sun.,transformation,simple,synthetic,candidate_p166
+P167,"Rewrite 'Because rain was forecast, the club postponed the walk' as two short sentences that retain the cause and effect.",transformation,medium,synthetic,candidate_p167
+P168,Old app reads PORT from the environment before config. New app reads SERVER_PORT from config first. Workers remain on the old app for a week. Write a migration and rollback notice explaining what happens when both settings are present.,transformation,complex,synthetic,candidate_p168
+P169,"Which is longer, a meter or a centimeter?",comparison,simple,synthetic,candidate_p169
+P170,Compare processes and threads in terms of memory sharing and switching overhead.,comparison,medium,synthetic,candidate_p170
+P171,"Choose between database-per-tenant and shared tables for a service with regulated clients, cross-tenant reporting and a small operations team. Explain migration, restore and noisy-neighbor consequences and give conditions for reversing the choice.",comparison,complex,synthetic,candidate_p171
+P172,Compare 17 and 19. Which is larger?,comparison,simple,synthetic,candidate_p172
+P173,"Compare solar and wind power for a town with variable weather, focusing on when each tends to generate energy.",comparison,medium,synthetic,candidate_p173
+P174,Compare synchronous quorum replication with async replicas for booking writes during a partition. Which guarantees can either actually make?,comparison,complex,synthetic,candidate_p174
+P175,"Which word has more letters, bird or butterfly?",comparison,simple,synthetic,candidate_p175
+P176,Compare cash and accrual accounting using one invoice issued in June and paid in July.,comparison,medium,synthetic,candidate_p176
+P177,"Compare scheduled replenishment, reorder-point replenishment and vendor-managed inventory for a shop with seasonal demand and a strict spoilage budget. Describe how you would validate the decision across stress scenarios.",comparison,complex,synthetic,candidate_p177
+P178,The audit list uses case-sensitive identifiers. Compare the exact identifiers 'apricot' and 'Apricot' and return whether they match. Similar entries in neighboring rows are outside this check.,comparison,simple,synthetic,candidate_p178
+P179,Compare a CSV file and JSON file for storing a simple contact list and for representing nested addresses.,comparison,medium,synthetic,candidate_p179
+P180,"Compare randomized rollout, matched observational studies and before-after analysis for estimating impact when sites interfere with neighbors, adoption is voluntary and outcomes have a strong seasonal trend.",comparison,complex,synthetic,candidate_p180
+P181,"For a classroom display showing a kilogram of loose paper and a kilogram of metal parts, tell me which pile has more mass, or say they are equal.",comparison,simple,synthetic,candidate_p181
+P182,"Contrast borrowing an ebook from a library with buying it, considering access period and cost.",comparison,medium,synthetic,candidate_p182
+P183,"Compare explicit locks, optimistic version checks and serializable transactions for inventory allocations involving bundles. Address deadlocks, write skew, retry costs and testable invariants.",comparison,complex,synthetic,candidate_p183
+P184,"Is 0.75 greater than, less than, or equal to three quarters?",comparison,simple,synthetic,candidate_p184
+P185,Compare breadth-first and depth-first search on a tree when the target is shallow. Include the memory difference.,comparison,medium,synthetic,candidate_p185
+P186,When do correlated delays make direct shipments more reliable than routing through shared hubs? Specify a model I could test.,comparison,complex,synthetic,candidate_p186
+P187,"Which container holds more, 1 liter or 600 milliliters?",comparison,simple,synthetic,candidate_p187
+P188,Compare renting and buying a tool when it is needed only twice a year and storage is limited.,comparison,medium,synthetic,candidate_p188
+P189,Compare an append-only event store and timestamped snapshots for retroactive corrections and reporting. Describe how each handles auditors who need both what was known then and the facts as corrected now.,comparison,complex,synthetic,candidate_p189
+P190,"The counts column shows Monday 7, Tuesday 2 and Wednesday 9. The archive next to it contains last month's counts, and the supervisor wants this week's figure. Give the largest of the three current counts.",data_analysis,simple,synthetic,candidate_p190
+P191,"Find the median and mean of 3, 4, 5, 6 and 22, then explain which is more representative of the central cluster.",data_analysis,medium,synthetic,candidate_p191
+P192,"Clinic A recorded 18/20 then 81/100 successes, and clinic B recorded 1/10 then 12/100. Compare within-clinic and overall trends and standardize using equal clinic weights.",data_analysis,complex,synthetic,candidate_p192
+P193,"How many times does blue appear in blue, red, blue?",data_analysis,simple,synthetic,candidate_p193
+P194,"Stores sold 30, 45 and 25 units. What share did each sell?",data_analysis,medium,synthetic,candidate_p194
+P195,"An enrollment chart shows the conversion rate increased while completions fell. Define competing denominators, reconstruct plausible funnel counts and design a check that separates user-mix changes from tracking defects.",data_analysis,complex,synthetic,candidate_p195
+P196,"Read the value for Tuesday from this list: Monday 3, Tuesday 8, Wednesday 5.",data_analysis,simple,synthetic,candidate_p196
+P197,Sales went from 40 to 50 to 45 over three months. Compute the month-over-month changes as percentages and describe the direction.,data_analysis,medium,synthetic,candidate_p197
+P198,How do I compare wait times with shifting customer mix and right-censored timeouts?,data_analysis,complex,synthetic,candidate_p198
+P199,"Which month has the lowest count in April 11, May 6 and June 9?",data_analysis,simple,synthetic,candidate_p199
+P200,"A survey gets 60 yes, 30 no and 10 blank answers. Report yes as a fraction of all forms and of completed responses.",data_analysis,medium,synthetic,candidate_p200
+P201,"A survey oversampled small sites and response rates depend on baseline performance. Propose weighting, uncertainty estimation and a sensitivity analysis for missing outcomes given those design constraints.",data_analysis,complex,synthetic,survey_missingness
+P202,"Inventory count after lunch: pencils 18, notebooks 12, folders 8, glue sticks 4, tape rolls 6, markers 9. The supply request has a separate field for reorder quantities. Read out the folder count exactly as recorded.",data_analysis,simple,synthetic,candidate_p202
+P203,"Given observed counts of 12, 18, 8 and 2 for four categories, compute cumulative shares in descending order and find how many categories reach 80 percent.",data_analysis,medium,synthetic,candidate_p203
+P204,"A cohort dashboard assigns orders to registration month, finance assigns them to settlement month and refunds arrive weeks later. Design reconciliation measures that allow comparable totals with backfills and partial months.",data_analysis,complex,synthetic,candidate_p204
+P205,"How many entries are in the list 4, 9, 4, 2?",data_analysis,simple,synthetic,candidate_p205
+P206,"Given measurements 10, 11, 10 and 90, identify a potential outlier and state a reason to verify rather than delete it.",data_analysis,medium,synthetic,candidate_p206
+P207,"Estimate incremental support demand from a staggered release with anticipatory ticket filing and holiday shocks. Identify comparison groups, model assumptions and placebo checks and explain when the data would support only a descriptive result.",data_analysis,complex,synthetic,candidate_p207
+P208,"Which of 4, 6 and 8 is the middle value after sorting?",data_analysis,simple,synthetic,candidate_p208
+P209,A store logged 8 returns from 200 sales online and 5 from 50 sales in person. Compare return rates and explain why comparing raw counts gives a different impression.,data_analysis,medium,synthetic,candidate_p209
+P210,How can I compare repeat-purchase cohorts with unequal follow-up and time-varying stockouts?,data_analysis,complex,synthetic,candidate_p210
+P211,"The calendar form already stores an event title, organizer, and room. It displays sessions in date order and sends a reminder before they begin. Define one field that tells the calendar when a session begins.",system_design,simple,synthetic,candidate_p211
+P212,"Sketch a three-component design for uploading photos, storing them and displaying them to the uploader.",system_design,medium,synthetic,candidate_p212
+P213,"Design a reservation ledger with expiring holds, idempotent retries and asynchronous confirmations. Specify concurrency, timestamp authority, observability and recovery after a confirmation system outage.",system_design,complex,synthetic,retry_reservation
+P214,Design the storage part of a notes prototype in one sentence. Pick a place for the notes to survive a restart.,system_design,simple,synthetic,candidate_p214
+P215,"Sketch the key components of a household task board that supports creating, assigning and completing chores.",system_design,medium,synthetic,candidate_p215
+P216,"Design a support inbox operating offline in multiple offices where assignment conflicts and duplicate replies must be visible. Explain synchronization, merge policy, auditability and how an operator resolves conflicts.",system_design,complex,synthetic,candidate_p216
+P217,A tiny address book has one unique identifier field per entry. What should distinguish two entries with the same name?,system_design,simple,synthetic,candidate_p217
+P218,Describe a straightforward cache for a public weather display that refreshes every ten minutes and can show an older reading if the fetch fails.,system_design,medium,synthetic,candidate_p218
+P219,What would a replay-safe event-time metrics pipeline look like with hot tenants and tenant-specific retention?,system_design,complex,synthetic,candidate_p219
+P220,"On the upload screen the progress indicator reports how much was transferred, while the file store keeps content after transfer completes. A colleague asks which component owns the saved file. Give the component name.",system_design,simple,synthetic,candidate_p220
+P221,"Sketch how a small book club could manage invitations, attendance and meeting reminders with three simple data entities.",system_design,medium,synthetic,candidate_p221
+P222,"Design inventory across stores that can operate offline for hours. Explain allocation guarantees, oversell bounds, reconciliation and the customer experience when a locally promised order collides with another store's sale.",system_design,complex,synthetic,candidate_p222
+P223,"For a recipe app that already records an ID and title, name the single additional field that would hold the actual cooking directions.",system_design,simple,synthetic,candidate_p223
+P224,Design a simple library reminder job for loans due tomorrow and state how to avoid sending a reminder twice in the normal case.,system_design,medium,synthetic,candidate_p224
+P225,"Design a safe schema rollout for a service with old and new clients running concurrently, historical records with null fields and a strict downtime budget. Include data reconciliation, rollback and sequencing.",system_design,complex,synthetic,candidate_p225
+P226,Name a basic component that can show errors to someone submitting a form.,system_design,simple,synthetic,candidate_p226
+P227,Design a low-traffic booking form that accepts one reservation per time slot. Identify the server-side rule preventing duplicates and the response for a collision.,system_design,medium,synthetic,retry_reservation
+P228,How can an audit log support authorized deletions and still make surviving edits verifiable?,system_design,complex,synthetic,candidate_p228
+P229,"In a one-screen timer, what control should pause the countdown?",system_design,simple,synthetic,candidate_p229
+P230,Describe a small URL shortlist tool that stores links and notes and supports searching by tag. Outline the record and two operations.,system_design,medium,synthetic,candidate_p230
+P231,"Design delayed notifications that respect quiet hours across time zones, survive retries and support rescheduling. Define the deduplication key, fallback policy and behavior around daylight-saving changes.",system_design,complex,synthetic,candidate_p231
+P232,The red and green labels were selected from a palette that also contains blue and gray. Our importer reads the selected labels as strings in order and expects an array at the top level. Return the selected labels as JSON.,structured_output,simple,synthetic,candidate_p232
+P233,"Return JSON for a book named Moss with two authors, four editions and an unknown publication year. Explain your representation of the unknown year.",structured_output,medium,synthetic,candidate_p233
+P234,"How should an invoice schema handle stacked discounts, mixed tax rates and per-line rounding?",structured_output,complex,synthetic,candidate_p234
+P235,Give CSV headers for a list with name and city.,structured_output,simple,synthetic,candidate_p235
+P236,Convert 'Rui: Monday and Thursday; Tess: Tuesday' to a JSON array with one object per person and a list of days.,structured_output,medium,synthetic,candidate_p236
+P237,"Define a versioned event format for events from clocks with known skew, optional source offsets and occasional replay. Demonstrate compatibility with a consumer that ignores unknown fields and describe deduplication behavior.",structured_output,complex,synthetic,candidate_p237
+P238,JSON only: set active to true.,structured_output,simple,synthetic,contrast_a_json_status
+P239,"Make a Markdown schedule from these notes: room A hosts setup at 9, room B hosts briefing at 10, and both rooms close at 12. Show the room names and time on each row, using a single row for the closure.",structured_output,medium,synthetic,candidate_p239
+P240,"Design a structured change-request record where edits can add or remove properties and missing differs from null. Include contradictory operations, ordering guarantees and a machine-checkable representation of preconditions.",structured_output,complex,synthetic,candidate_p240
+P241,Make a bullet list containing only tea and coffee.,structured_output,simple,synthetic,candidate_p241
+P242,"Express this meeting as JSON: topic budget, quorum at least four, optional remote link and agenda items staffing and supplies.",structured_output,medium,synthetic,candidate_p242
+P243,"Define the schema and consistency checks for survey summaries containing weighted totals, excluded responses, confidence intervals and suppressed subgroups. Explain how a consumer can compare reports across revisions safely.",structured_output,complex,synthetic,candidate_p243
+P244,"The status fixture is read by our lightweight health check. It expects exactly one JSON property called active, with the Boolean value true. Give the object only.",structured_output,simple,synthetic,contrast_a_json_status
+P245,"For items with quantity and unit price, implement one Python function returning CSV rows with line totals. Use these samples: markers 3 at 1.20 and notebooks 2 at 4.50.",structured_output,medium,synthetic,candidate_p245
+P246,"Propose a normalized format to merge overlapping shipping updates from vendors using unknown subsets of event types. Preserve exact source timestamps, contradictory states and the lineage needed to replay corrections.",structured_output,complex,synthetic,candidate_p246
+P247,Which literal represents no value in JSON? Give the literal alone.,structured_output,simple,synthetic,candidate_p247
+P248,"Return an array of availability slots from 'Monday 10 to 11, Monday 14 to 15 and Friday 9 to 12' with separate day, start and end fields.",structured_output,medium,synthetic,candidate_p248
+P249,"Design a reporting structure that supports tagging uncertain values, partial publication and later amendments without allowing downstream users to mistake an estimate for a finalized value. Include state transitions and malformed record examples.",structured_output,complex,synthetic,candidate_p249
+P250,Write two Markdown bullets for bass and treble.,structured_output,simple,synthetic,candidate_p250
+P251,"Represent three people and their many-to-many club memberships in two linked CSV files, with stable IDs and headers.",structured_output,medium,synthetic,candidate_p251
+P252,"Define a lossless CSV exchange contract for multiline names, locale-dependent numbers and evolving optional columns.",structured_output,complex,synthetic,candidate_p252
+P253,Name one item that protects you from rain.,problem_solving,simple,synthetic,candidate_p253
+P254,"You can visit three shops on one route. One closes at 4, one opens at 3 and the third has no restrictions. Suggest how to plan the order if each visit takes 20 minutes.",problem_solving,medium,synthetic,candidate_p254
+P255,"A volunteer team schedules interpreters with overlapping skills, hard availability limits and uneven demand. Formulate allocation and fallback rules that prioritize coverage without repeatedly assigning the same few volunteers the least desirable shifts.",problem_solving,complex,synthetic,candidate_p255
+P256,"A package has two printed directions: keep refrigerated, and use within two days of opening. It is still sealed and we're putting away the groceries. Which instruction tells us where to store it?",problem_solving,simple,synthetic,candidate_p256
+P257,A meeting has a projector but no audio system. Suggest two ways to share a video so participants can follow its content and explain the trade-offs.,problem_solving,medium,synthetic,candidate_p257
+P258,"Plan a week of deliveries with uncertain arrival times, storage capacity limits and dependent pickups. Explain what to schedule now, what to defer and which observations should trigger rescheduling.",problem_solving,complex,synthetic,candidate_p258
+P259,"Which should you take to read a printed menu in dim light, a flashlight or a stopwatch?",problem_solving,simple,synthetic,candidate_p259
+P260,Suggest a practical way to divide shared household expenses when some costs are fixed and some are incurred only by part of the group.,problem_solving,medium,synthetic,candidate_p260
+P261,"Create a resource plan for a rehearsal schedule with two rooms, cast members in overlapping scenes and strict finish times. Include a method to minimize changes after a room unexpectedly becomes unavailable.",problem_solving,complex,synthetic,candidate_p261
+P262,"If the bulletin says the museum is closed on Wednesday, can you visit it Wednesday?",problem_solving,simple,synthetic,candidate_p262
+P263,We expect 25 people. Chairs come in stacks of eight; how many stacks and spare chairs?,problem_solving,medium,synthetic,candidate_p263
+P264,"Plan a pilot for an appointment reminder system under a fixed staff budget where accessibility needs vary and no-show rates have seasonal cycles. Define evaluation, fallback operations and criteria to pause or expand.",problem_solving,complex,synthetic,candidate_p264
+P265,The meeting organizer gave everyone two instructions: enter through the north door and wait beside the check-in desk. Which door should a person use to enter?,problem_solving,simple,synthetic,candidate_p265
+P266,A delivery may arrive while you are away and needs a signature. List two reasonable arrangements and when to choose each.,problem_solving,medium,synthetic,candidate_p266
+P267,How can a workshop allocation rule discourage strategic no-shows while keeping emergency and occasional access?,problem_solving,complex,synthetic,candidate_p267
+P268,What household item would you use to tell the time without a phone?,problem_solving,simple,synthetic,candidate_p268
+P269,Recommend a short checklist to prepare for a remote interview if your home connection occasionally drops. Include a backup communication channel.,problem_solving,medium,synthetic,candidate_p269
+P270,"Plan consolidation of three offices under constraints on accessibility, commute impact and staggered lease expiration. Explain how to compare viable sequences and design a reversible first phase.",problem_solving,complex,synthetic,candidate_p270
+P271,"The letter is already addressed, stamped, and sealed. At the outgoing mail slot there is a flap that swings inward. What do I open to drop off the letter?",problem_solving,simple,synthetic,candidate_p271
+P272,A community class is full and has a waitlist. Suggest a simple process to fill a seat fairly when someone cancels at short notice.,problem_solving,medium,synthetic,candidate_p272
+P273,"What ordering policy balances waste, access and stockout risk at a food co-op with unreliable demand?",problem_solving,complex,synthetic,candidate_p273

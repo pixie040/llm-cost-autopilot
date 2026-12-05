@@ -1,0 +1,16 @@
+id,prompt,task,tier,source,template_group
+P001,Which planet has the shortest year?,factual_qa,simple,synthetic,candidate_p001
+P002,Why do modern maps of Earth's land area sometimes differ even when they use the same satellite imagery?,factual_qa,medium,synthetic,candidate_p002
+P003,"Two catalogs list a site's opening as 1898 and 1901. Their notes say construction started in 1897, repairs ended in 1900 and certification came in 1901. Develop a source-checking plan that could reconcile the entries and state what can safely be claimed now.",factual_qa,complex,synthetic,candidate_p003
+P004,Define a primary key in one sentence.,definition,simple,synthetic,candidate_p004
+P005,Explain what a checksum detects and describe one error it might miss.,definition,medium,synthetic,candidate_p005
+P006,"Define linearizability for a replicated key-value store and classify a history where a completed write is followed by a stale replica read, including what changes if the operations overlap.",definition,complex,synthetic,candidate_p006
+P007,Calculate 15 multiplied by 8.,math,simple,synthetic,candidate_p007
+P008,A recipe for six needs 420 grams of flour. Scale it to nine servings and divide the amount among three equal batches.,math,medium,synthetic,candidate_p008
+P009,Derive the expected waiting time for HTH in fair coin flips.,math,complex,synthetic,candidate_p009
+P010,"If every oak is a tree and this plant is an oak, is it a tree?",logic,simple,synthetic,candidate_p010
+P011,"Amy arrives before Ben, Dan arrives before Amy and Cara arrives after Ben. List the arrival order and explain whether it is forced.",logic,medium,synthetic,candidate_p011
+P012,Prove or refute the finite version of Hall's marriage theorem.,logic,complex,synthetic,candidate_p012
+P013,"In Python, what method adds one item to the end of a list?",programming,simple,synthetic,candidate_p013
+P014,Write a Python function that removes duplicate strings while preserving the first appearance. Include a tiny example.,programming,medium,synthetic,candidate_p014
+P015,Merge k lazy sorted iterators stably in O(k) extra space.,programming,complex,synthetic,candidate_p015
