@@ -1,0 +1,289 @@
+{
+  "conflicting_labels": 0,
+  "duplicate_groups": 0,
+  "duplicate_prompts": 0,
+  "errors": [],
+  "evaluation_overlap_check": "no_evaluation_supplied",
+  "exact_duplicate_prompts": 0,
+  "invalid_records": 0,
+  "keywords_min_five_prompts_at_least_80_percent_one_tier": {
+    "checks": {
+      "complex": 5,
+      "medium": 1
+    },
+    "decision": {
+      "complex": 4,
+      "medium": 1
+    },
+    "design": {
+      "complex": 15,
+      "medium": 3
+    },
+    "distinguish": {
+      "complex": 4,
+      "simple": 1
+    },
+    "duplicate": {
+      "complex": 6,
+      "medium": 1
+    },
+    "fallback": {
+      "complex": 5
+    },
+    "field": {
+      "complex": 1,
+      "simple": 5
+    },
+    "fixed": {
+      "complex": 4,
+      "medium": 1
+    },
+    "have": {
+      "complex": 6,
+      "simple": 1
+    },
+    "implement": {
+      "complex": 4,
+      "medium": 1
+    },
+    "library": {
+      "medium": 4,
+      "simple": 1
+    },
+    "name": {
+      "simple": 9
+    },
+    "operations": {
+      "complex": 4,
+      "medium": 1
+    },
+    "ordering": {
+      "complex": 5
+    },
+    "partial": {
+      "complex": 5
+    },
+    "plan": {
+      "complex": 8,
+      "medium": 1,
+      "simple": 1
+    },
+    "policy": {
+      "complex": 9,
+      "medium": 1
+    },
+    "preserve": {
+      "complex": 7
+    },
+    "propose": {
+      "complex": 5,
+      "medium": 1
+    },
+    "prove": {
+      "complex": 6
+    },
+    "rates": {
+      "complex": 4,
+      "medium": 1
+    },
+    "records": {
+      "complex": 7,
+      "simple": 1
+    },
+    "retries": {
+      "complex": 5
+    },
+    "rules": {
+      "complex": 5
+    },
+    "service": {
+      "complex": 5
+    },
+    "specify": {
+      "complex": 5
+    },
+    "support": {
+      "complex": 5
+    },
+    "times": {
+      "complex": 5,
+      "simple": 1
+    },
+    "uncertainty": {
+      "complex": 6
+    },
+    "under": {
+      "complex": 5
+    },
+    "why": {
+      "complex": 2,
+      "medium": 13
+    },
+    "word": {
+      "simple": 5
+    },
+    "your": {
+      "complex": 1,
+      "medium": 4
+    }
+  },
+  "leakage_risks": [
+    "Synthetic writing patterns may make randomly split examples easier.",
+    "Group related templates and source families before splitting. Review near matches manually.",
+    "Use an independently authored benchmark outside classifier development."
+  ],
+  "length_bin_majority_fraction": 0.8498168498168498,
+  "length_bin_tier_counts": {
+    "1-79": {
+      "complex": 3,
+      "medium": 3,
+      "simple": 68
+    },
+    "160+": {
+      "complex": 84,
+      "medium": 8,
+      "simple": 2
+    },
+    "80-159": {
+      "complex": 4,
+      "medium": 80,
+      "simple": 21
+    }
+  },
+  "limitations": [
+    "Synthetic suggestions are subjective and do not measure whether either model answers correctly.",
+    "Length-bin and keyword diagnostics are descriptive, calculated on the full candidate corpus.",
+    "Token overlap misses semantic paraphrases. An overlap check alone cannot establish independence."
+  ],
+  "missing_values": 0,
+  "overall_majority_fraction": 0.3333333333333333,
+  "prompt_length_by_tier": {
+    "complex": {
+      "max": 313,
+      "mean": 210.6043956043956,
+      "median": 216,
+      "min": 57
+    },
+    "medium": {
+      "max": 178,
+      "mean": 121.4065934065934,
+      "median": 119,
+      "min": 69
+    },
+    "simple": {
+      "max": 170,
+      "mean": 67.5934065934066,
+      "median": 56,
+      "min": 19
+    }
+  },
+  "prompt_length_characters": {
+    "max": 313,
+    "mean": 133.2014652014652,
+    "median": 127,
+    "min": 19
+  },
+  "review": {
+    "effective_tier_counts": {
+      "complex": 91,
+      "medium": 91,
+      "simple": 91
+    },
+    "status_counts": {
+      "unreviewed": 273
+    }
+  },
+  "source_counts": {
+    "synthetic": 273
+  },
+  "task_by_tier": {
+    "comparison": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    },
+    "data_analysis": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    },
+    "debugging": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    },
+    "definition": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    },
+    "factual_qa": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    },
+    "logic": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    },
+    "math": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    },
+    "problem_solving": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    },
+    "programming": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    },
+    "structured_output": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    },
+    "summarization": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    },
+    "system_design": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    },
+    "transformation": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    }
+  },
+  "task_counts": {
+    "comparison": 21,
+    "data_analysis": 21,
+    "debugging": 21,
+    "definition": 21,
+    "factual_qa": 21,
+    "logic": 21,
+    "math": 21,
+    "problem_solving": 21,
+    "programming": 21,
+    "structured_output": 21,
+    "summarization": 21,
+    "system_design": 21,
+    "transformation": 21
+  },
+  "tier_counts": {
+    "complex": 91,
+    "medium": 91,
+    "simple": 91
+  },
+  "total_records": 273,
+  "unique_template_groups": 273,
+  "warnings": []
+}

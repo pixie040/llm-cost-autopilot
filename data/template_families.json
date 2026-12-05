@@ -1,0 +1,51 @@
+{
+  "contrast_a_json_status": {
+    "members": [
+      "P238",
+      "P244"
+    ],
+    "type": "Type A",
+    "rationale": "Single Boolean field active=true in two forms."
+  },
+  "contrast_b_cart_count": {
+    "members": [
+      "P088",
+      "P098",
+      "P102"
+    ],
+    "type": "Type B",
+    "rationale": "Same list-summary framing. Direct list length, distinct runner-up, then an online statistic with expiry."
+  },
+  "local_time_fold": {
+    "members": [
+      "P114",
+      "P159"
+    ],
+    "type": "family",
+    "rationale": "Both reason about recovering or preserving local-time fold ambiguity."
+  },
+  "retry_reservation": {
+    "members": [
+      "P213",
+      "P227"
+    ],
+    "type": "family",
+    "rationale": "Same booking conflict invariant extended to expiring holds and delayed confirmations."
+  },
+  "survey_missingness": {
+    "members": [
+      "P147",
+      "P201"
+    ],
+    "type": "family",
+    "rationale": "Distinguish selection into response from outcome, then propose follow-up or sensitivity checks."
+  },
+  "refund_rules": {
+    "members": [
+      "P150",
+      "P153"
+    ],
+    "type": "family",
+    "rationale": "Translate interacting return-policy clauses to customer-facing and internal logic."
+  }
+}

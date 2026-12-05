@@ -1,0 +1,1331 @@
+{
+  "baseline_comparison": {
+    "conflicting_labels": 0,
+    "diagnostics": {
+      "character_bands": {
+        "in_sample_majority_fraction": 0.8498168498168498,
+        "tier_counts": {
+          "0\u201379": {
+            "complex": 3,
+            "medium": 3,
+            "simple": 68
+          },
+          "160+": {
+            "complex": 84,
+            "medium": 8,
+            "simple": 2
+          },
+          "80\u2013159": {
+            "complex": 4,
+            "medium": 80,
+            "simple": 21
+          }
+        }
+      },
+      "character_statistics": {
+        "complex": {
+          "max": 313,
+          "mean": 210.6043956043956,
+          "median": 216,
+          "min": 57,
+          "population_sd": 43.1768352424976,
+          "quartiles": [
+            195.0,
+            216.0,
+            230.0
+          ]
+        },
+        "medium": {
+          "max": 178,
+          "mean": 121.4065934065934,
+          "median": 119,
+          "min": 69,
+          "population_sd": 25.2725703811434,
+          "quartiles": [
+            104.5,
+            119.0,
+            136.5
+          ]
+        },
+        "simple": {
+          "max": 170,
+          "mean": 67.5934065934066,
+          "median": 56,
+          "min": 19,
+          "population_sd": 37.78800845374913,
+          "quartiles": [
+            42.0,
+            56.0,
+            79.0
+          ]
+        }
+      },
+      "concentrated_bigrams": {
+        "and duplicate": {
+          "complex": 5
+        },
+        "and explain": {
+          "complex": 1,
+          "medium": 5
+        },
+        "and why": {
+          "complex": 1,
+          "medium": 4
+        },
+        "can be": {
+          "complex": 6
+        },
+        "design a": {
+          "complex": 8,
+          "medium": 2
+        },
+        "explain why": {
+          "medium": 5
+        },
+        "for an": {
+          "complex": 4,
+          "simple": 1
+        },
+        "with a": {
+          "complex": 4,
+          "medium": 1
+        }
+      },
+      "concentrated_unigrams": {
+        "10": {
+          "complex": 1,
+          "medium": 4
+        },
+        "5": {
+          "medium": 4,
+          "simple": 1
+        },
+        "checks": {
+          "complex": 5,
+          "medium": 1
+        },
+        "decision": {
+          "complex": 4,
+          "medium": 1
+        },
+        "design": {
+          "complex": 15,
+          "medium": 3
+        },
+        "distinguish": {
+          "complex": 4,
+          "simple": 1
+        },
+        "duplicate": {
+          "complex": 6,
+          "medium": 1
+        },
+        "fallback": {
+          "complex": 5
+        },
+        "field": {
+          "complex": 1,
+          "simple": 5
+        },
+        "fixed": {
+          "complex": 4,
+          "medium": 1
+        },
+        "function": {
+          "complex": 1,
+          "medium": 6
+        },
+        "have": {
+          "complex": 6,
+          "simple": 1
+        },
+        "implement": {
+          "complex": 4,
+          "medium": 1
+        },
+        "library": {
+          "medium": 4,
+          "simple": 1
+        },
+        "name": {
+          "simple": 9
+        },
+        "operations": {
+          "complex": 4,
+          "medium": 1
+        },
+        "ordering": {
+          "complex": 5
+        },
+        "partial": {
+          "complex": 5
+        },
+        "plan": {
+          "complex": 8,
+          "medium": 1,
+          "simple": 1
+        },
+        "policy": {
+          "complex": 9,
+          "medium": 1
+        },
+        "preserve": {
+          "complex": 7
+        },
+        "propose": {
+          "complex": 5,
+          "medium": 1
+        },
+        "prove": {
+          "complex": 6
+        },
+        "rates": {
+          "complex": 4,
+          "medium": 1
+        },
+        "records": {
+          "complex": 7,
+          "simple": 1
+        },
+        "retries": {
+          "complex": 5
+        },
+        "rules": {
+          "complex": 5
+        },
+        "service": {
+          "complex": 5
+        },
+        "specify": {
+          "complex": 5
+        },
+        "support": {
+          "complex": 5
+        },
+        "times": {
+          "complex": 5,
+          "simple": 1
+        },
+        "uncertainty": {
+          "complex": 6
+        },
+        "under": {
+          "complex": 5
+        },
+        "why": {
+          "complex": 2,
+          "medium": 13
+        },
+        "your": {
+          "complex": 1,
+          "medium": 4
+        }
+      },
+      "cross_group_similarity": [],
+      "duplicate_id_groups": 0,
+      "format_incidence": {
+        "bullet_line": {
+          "complex": 0,
+          "medium": 0,
+          "simple": 0
+        },
+        "code_marker": {
+          "complex": 1,
+          "medium": 2,
+          "simple": 3
+        },
+        "digit": {
+          "complex": 14,
+          "medium": 23,
+          "simple": 20
+        },
+        "math_symbol": {
+          "complex": 2,
+          "medium": 1,
+          "simple": 1
+        },
+        "multiple_sentence_markers": {
+          "complex": 75,
+          "medium": 37,
+          "simple": 9
+        },
+        "output_format_request": {
+          "complex": 3,
+          "medium": 8,
+          "simple": 8
+        },
+        "question_mark": {
+          "complex": 1,
+          "medium": 16,
+          "simple": 49
+        },
+        "technical_terms_sample": {
+          "complex": 9,
+          "medium": 4,
+          "simple": 10
+        },
+        "tier_words": {
+          "complex": 0,
+          "medium": 4,
+          "simple": 0
+        }
+      },
+      "group_size_distribution": {
+        "1": 273
+      },
+      "malformed_records": 0,
+      "multi_record_groups": {},
+      "normalized_duplicate_prompts_beyond_exact": 0,
+      "singleton_groups": 273,
+      "valid_records": 273,
+      "verb_incidence": {
+        "analyze": {
+          "complex": 1,
+          "medium": 0,
+          "simple": 0
+        },
+        "calculate": {
+          "complex": 1,
+          "medium": 0,
+          "simple": 1
+        },
+        "compare": {
+          "complex": 12,
+          "medium": 7,
+          "simple": 0
+        },
+        "define": {
+          "complex": 10,
+          "medium": 2,
+          "simple": 1
+        },
+        "design": {
+          "complex": 15,
+          "medium": 3,
+          "simple": 0
+        },
+        "evaluate": {
+          "complex": 0,
+          "medium": 0,
+          "simple": 0
+        },
+        "explain": {
+          "complex": 16,
+          "medium": 16,
+          "simple": 1
+        },
+        "implement": {
+          "complex": 4,
+          "medium": 1,
+          "simple": 0
+        },
+        "optimize": {
+          "complex": 0,
+          "medium": 0,
+          "simple": 0
+        },
+        "prove": {
+          "complex": 6,
+          "medium": 0,
+          "simple": 0
+        }
+      },
+      "word_bands": {
+        "in_sample_majority_fraction": 0.7545787545787546,
+        "tier_counts": {
+          "0\u201311": {
+            "complex": 3,
+            "medium": 0,
+            "simple": 55
+          },
+          "12\u201324": {
+            "complex": 8,
+            "medium": 71,
+            "simple": 27
+          },
+          "25+": {
+            "complex": 80,
+            "medium": 20,
+            "simple": 9
+          }
+        }
+      },
+      "word_statistics": {
+        "complex": {
+          "max": 49,
+          "mean": 30.505494505494507,
+          "median": 30,
+          "min": 10,
+          "population_sd": 6.5370854586677885,
+          "quartiles": [
+            27.0,
+            30.0,
+            34.0
+          ]
+        },
+        "medium": {
+          "max": 37,
+          "mean": 21.285714285714285,
+          "median": 21,
+          "min": 12,
+          "population_sd": 4.790755094962151,
+          "quartiles": [
+            18.0,
+            21.0,
+            24.0
+          ]
+        },
+        "simple": {
+          "max": 36,
+          "mean": 12.241758241758241,
+          "median": 10,
+          "min": 4,
+          "population_sd": 6.792595612160653,
+          "quartiles": [
+            7.5,
+            10.0,
+            14.5
+          ]
+        }
+      }
+    },
+    "duplicate_groups": 0,
+    "duplicate_prompts": 0,
+    "errors": [],
+    "exact_duplicate_prompts": 0,
+    "invalid_records": 0,
+    "keywords_min_five_prompts_at_least_80_percent_one_tier": {
+      "checks": {
+        "complex": 5,
+        "medium": 1
+      },
+      "decision": {
+        "complex": 4,
+        "medium": 1
+      },
+      "design": {
+        "complex": 15,
+        "medium": 3
+      },
+      "distinguish": {
+        "complex": 4,
+        "simple": 1
+      },
+      "duplicate": {
+        "complex": 6,
+        "medium": 1
+      },
+      "fallback": {
+        "complex": 5
+      },
+      "field": {
+        "complex": 1,
+        "simple": 5
+      },
+      "fixed": {
+        "complex": 4,
+        "medium": 1
+      },
+      "have": {
+        "complex": 6,
+        "simple": 1
+      },
+      "implement": {
+        "complex": 4,
+        "medium": 1
+      },
+      "library": {
+        "medium": 4,
+        "simple": 1
+      },
+      "name": {
+        "simple": 9
+      },
+      "operations": {
+        "complex": 4,
+        "medium": 1
+      },
+      "ordering": {
+        "complex": 5
+      },
+      "partial": {
+        "complex": 5
+      },
+      "plan": {
+        "complex": 8,
+        "medium": 1,
+        "simple": 1
+      },
+      "policy": {
+        "complex": 9,
+        "medium": 1
+      },
+      "preserve": {
+        "complex": 7
+      },
+      "propose": {
+        "complex": 5,
+        "medium": 1
+      },
+      "prove": {
+        "complex": 6
+      },
+      "rates": {
+        "complex": 4,
+        "medium": 1
+      },
+      "records": {
+        "complex": 7,
+        "simple": 1
+      },
+      "retries": {
+        "complex": 5
+      },
+      "rules": {
+        "complex": 5
+      },
+      "service": {
+        "complex": 5
+      },
+      "specify": {
+        "complex": 5
+      },
+      "support": {
+        "complex": 5
+      },
+      "times": {
+        "complex": 5,
+        "simple": 1
+      },
+      "uncertainty": {
+        "complex": 6
+      },
+      "under": {
+        "complex": 5
+      },
+      "why": {
+        "complex": 2,
+        "medium": 13
+      },
+      "word": {
+        "simple": 5
+      },
+      "your": {
+        "complex": 1,
+        "medium": 4
+      }
+    },
+    "length_bin_majority_fraction": 0.8498168498168498,
+    "length_bin_tier_counts": {
+      "1-79": {
+        "complex": 3,
+        "medium": 3,
+        "simple": 68
+      },
+      "160+": {
+        "complex": 84,
+        "medium": 8,
+        "simple": 2
+      },
+      "80-159": {
+        "complex": 4,
+        "medium": 80,
+        "simple": 21
+      }
+    },
+    "manifest": {
+      "dataset_version": "m04-v1",
+      "ordered_records_sha256": "e35b837c071d30cdd9f5d0cbf00a755834a84d24027be93b976db0f90a75fbe5",
+      "rubric_version": "1.0"
+    },
+    "missing_values": 0,
+    "overall_majority_fraction": 0.3333333333333333,
+    "prompt_length_by_tier": {
+      "complex": {
+        "max": 313,
+        "mean": 210.6043956043956,
+        "median": 216,
+        "min": 57
+      },
+      "medium": {
+        "max": 178,
+        "mean": 121.4065934065934,
+        "median": 119,
+        "min": 69
+      },
+      "simple": {
+        "max": 170,
+        "mean": 67.5934065934066,
+        "median": 56,
+        "min": 19
+      }
+    },
+    "prompt_length_characters": {
+      "max": 313,
+      "mean": 133.2014652014652,
+      "median": 127,
+      "min": 19
+    },
+    "review": {
+      "effective_tier_counts": {
+        "complex": 91,
+        "medium": 91,
+        "simple": 91
+      },
+      "status_counts": {
+        "unreviewed": 273
+      }
+    },
+    "source_counts": {
+      "synthetic": 273
+    },
+    "task_by_tier": {
+      "comparison": {
+        "complex": 7,
+        "medium": 7,
+        "simple": 7
+      },
+      "data_analysis": {
+        "complex": 7,
+        "medium": 7,
+        "simple": 7
+      },
+      "debugging": {
+        "complex": 7,
+        "medium": 7,
+        "simple": 7
+      },
+      "definition": {
+        "complex": 7,
+        "medium": 7,
+        "simple": 7
+      },
+      "factual_qa": {
+        "complex": 7,
+        "medium": 7,
+        "simple": 7
+      },
+      "logic": {
+        "complex": 7,
+        "medium": 7,
+        "simple": 7
+      },
+      "math": {
+        "complex": 7,
+        "medium": 7,
+        "simple": 7
+      },
+      "problem_solving": {
+        "complex": 7,
+        "medium": 7,
+        "simple": 7
+      },
+      "programming": {
+        "complex": 7,
+        "medium": 7,
+        "simple": 7
+      },
+      "structured_output": {
+        "complex": 7,
+        "medium": 7,
+        "simple": 7
+      },
+      "summarization": {
+        "complex": 7,
+        "medium": 7,
+        "simple": 7
+      },
+      "system_design": {
+        "complex": 7,
+        "medium": 7,
+        "simple": 7
+      },
+      "transformation": {
+        "complex": 7,
+        "medium": 7,
+        "simple": 7
+      }
+    },
+    "task_counts": {
+      "comparison": 21,
+      "data_analysis": 21,
+      "debugging": 21,
+      "definition": 21,
+      "factual_qa": 21,
+      "logic": 21,
+      "math": 21,
+      "problem_solving": 21,
+      "programming": 21,
+      "structured_output": 21,
+      "summarization": 21,
+      "system_design": 21,
+      "transformation": 21
+    },
+    "tier_counts": {
+      "complex": 91,
+      "medium": 91,
+      "simple": 91
+    },
+    "total_records": 273,
+    "unique_template_groups": 273,
+    "warnings": []
+  },
+  "conflicting_labels": 0,
+  "diagnostics": {
+    "character_bands": {
+      "in_sample_majority_fraction": 0.7142857142857143,
+      "tier_counts": {
+        "0\u201379": {
+          "complex": 3,
+          "medium": 6,
+          "simple": 58
+        },
+        "160+": {
+          "complex": 63,
+          "medium": 11,
+          "simple": 18
+        },
+        "80\u2013159": {
+          "complex": 25,
+          "medium": 74,
+          "simple": 15
+        }
+      }
+    },
+    "character_statistics": {
+      "complex": {
+        "max": 313,
+        "mean": 189.57142857142858,
+        "median": 204,
+        "min": 57,
+        "population_sd": 59.904712404691956,
+        "quartiles": [
+          138.5,
+          204.0,
+          224.5
+        ]
+      },
+      "medium": {
+        "max": 202,
+        "mean": 119.72527472527473,
+        "median": 117,
+        "min": 57,
+        "population_sd": 30.688461494193056,
+        "quartiles": [
+          100.0,
+          117.0,
+          136.5
+        ]
+      },
+      "simple": {
+        "max": 245,
+        "mean": 89.98901098901099,
+        "median": 62,
+        "min": 19,
+        "population_sd": 63.66679996437057,
+        "quartiles": [
+          43.0,
+          62.0,
+          144.0
+        ]
+      }
+    },
+    "concentrated_bigrams": {
+      "explain how": {
+        "complex": 6,
+        "medium": 1
+      },
+      "explain why": {
+        "medium": 6
+      },
+      "give the": {
+        "simple": 7
+      },
+      "how can": {
+        "complex": 6,
+        "medium": 1
+      }
+    },
+    "concentrated_unigrams": {
+      "5": {
+        "medium": 4,
+        "simple": 1
+      },
+      "across": {
+        "complex": 5
+      },
+      "already": {
+        "simple": 5
+      },
+      "could": {
+        "complex": 9,
+        "medium": 1
+      },
+      "decision": {
+        "complex": 4,
+        "medium": 1
+      },
+      "fallback": {
+        "complex": 5
+      },
+      "field": {
+        "complex": 1,
+        "simple": 4
+      },
+      "function": {
+        "medium": 6
+      },
+      "log": {
+        "complex": 1,
+        "simple": 4
+      },
+      "name": {
+        "simple": 8
+      },
+      "operations": {
+        "complex": 4,
+        "medium": 1
+      },
+      "partial": {
+        "complex": 5
+      },
+      "policy": {
+        "complex": 8,
+        "medium": 1
+      },
+      "preserve": {
+        "complex": 6
+      },
+      "prove": {
+        "complex": 6
+      },
+      "records": {
+        "complex": 7,
+        "simple": 1
+      },
+      "retries": {
+        "complex": 6
+      },
+      "rewrite": {
+        "complex": 1,
+        "medium": 5
+      },
+      "shared": {
+        "complex": 4,
+        "medium": 1
+      },
+      "support": {
+        "complex": 7
+      },
+      "times": {
+        "complex": 6,
+        "simple": 1
+      },
+      "tuesday": {
+        "medium": 1,
+        "simple": 5
+      },
+      "uncertainty": {
+        "complex": 5
+      },
+      "under": {
+        "complex": 6
+      },
+      "why": {
+        "complex": 2,
+        "medium": 14
+      }
+    },
+    "cross_group_similarity": [],
+    "duplicate_id_groups": 0,
+    "format_incidence": {
+      "bullet_line": {
+        "complex": 0,
+        "medium": 0,
+        "simple": 0
+      },
+      "code_marker": {
+        "complex": 1,
+        "medium": 2,
+        "simple": 3
+      },
+      "digit": {
+        "complex": 16,
+        "medium": 24,
+        "simple": 22
+      },
+      "math_symbol": {
+        "complex": 2,
+        "medium": 1,
+        "simple": 1
+      },
+      "multiple_sentence_markers": {
+        "complex": 69,
+        "medium": 38,
+        "simple": 29
+      },
+      "output_format_request": {
+        "complex": 2,
+        "medium": 8,
+        "simple": 7
+      },
+      "question_mark": {
+        "complex": 20,
+        "medium": 18,
+        "simple": 48
+      },
+      "technical_terms_sample": {
+        "complex": 8,
+        "medium": 5,
+        "simple": 10
+      },
+      "tier_words": {
+        "complex": 0,
+        "medium": 4,
+        "simple": 0
+      }
+    },
+    "group_size_distribution": {
+      "1": 260,
+      "2": 5,
+      "3": 1
+    },
+    "malformed_records": 0,
+    "multi_record_groups": {
+      "contrast_a_json_status": 2,
+      "contrast_b_cart_count": 3,
+      "local_time_fold": 2,
+      "refund_rules": 2,
+      "retry_reservation": 2,
+      "survey_missingness": 2
+    },
+    "normalized_duplicate_prompts_beyond_exact": 0,
+    "singleton_groups": 260,
+    "valid_records": 273,
+    "verb_incidence": {
+      "analyze": {
+        "complex": 0,
+        "medium": 0,
+        "simple": 0
+      },
+      "calculate": {
+        "complex": 0,
+        "medium": 0,
+        "simple": 1
+      },
+      "compare": {
+        "complex": 13,
+        "medium": 7,
+        "simple": 3
+      },
+      "define": {
+        "complex": 10,
+        "medium": 1,
+        "simple": 2
+      },
+      "design": {
+        "complex": 12,
+        "medium": 3,
+        "simple": 1
+      },
+      "evaluate": {
+        "complex": 0,
+        "medium": 0,
+        "simple": 0
+      },
+      "explain": {
+        "complex": 14,
+        "medium": 16,
+        "simple": 1
+      },
+      "implement": {
+        "complex": 0,
+        "medium": 2,
+        "simple": 0
+      },
+      "optimize": {
+        "complex": 0,
+        "medium": 0,
+        "simple": 0
+      },
+      "prove": {
+        "complex": 6,
+        "medium": 0,
+        "simple": 0
+      }
+    },
+    "word_bands": {
+      "in_sample_majority_fraction": 0.6593406593406593,
+      "tier_counts": {
+        "0\u201311": {
+          "complex": 3,
+          "medium": 1,
+          "simple": 46
+        },
+        "12\u201324": {
+          "complex": 25,
+          "medium": 71,
+          "simple": 22
+        },
+        "25+": {
+          "complex": 63,
+          "medium": 19,
+          "simple": 23
+        }
+      }
+    },
+    "word_statistics": {
+      "complex": {
+        "max": 49,
+        "mean": 27.967032967032967,
+        "median": 29,
+        "min": 10,
+        "population_sd": 9.029196293259433,
+        "quartiles": [
+          21.0,
+          29.0,
+          33.5
+        ]
+      },
+      "medium": {
+        "max": 41,
+        "mean": 21.043956043956044,
+        "median": 21,
+        "min": 9,
+        "population_sd": 5.8100180399411405,
+        "quartiles": [
+          17.0,
+          21.0,
+          24.0
+        ]
+      },
+      "simple": {
+        "max": 41,
+        "mean": 15.857142857142858,
+        "median": 11,
+        "min": 4,
+        "population_sd": 10.651906323294961,
+        "quartiles": [
+          8.0,
+          11.0,
+          24.0
+        ]
+      }
+    }
+  },
+  "duplicate_groups": 0,
+  "duplicate_prompts": 0,
+  "errors": [],
+  "evaluation_overlap_check": "no_evaluation_supplied",
+  "exact_duplicate_prompts": 0,
+  "invalid_records": 0,
+  "keywords_min_five_prompts_at_least_80_percent_one_tier": {
+    "across": {
+      "complex": 5
+    },
+    "already": {
+      "simple": 5
+    },
+    "could": {
+      "complex": 9,
+      "medium": 1
+    },
+    "decision": {
+      "complex": 4,
+      "medium": 1
+    },
+    "duplicate": {
+      "complex": 4,
+      "medium": 1
+    },
+    "fallback": {
+      "complex": 5
+    },
+    "field": {
+      "complex": 1,
+      "simple": 4
+    },
+    "function": {
+      "medium": 6
+    },
+    "item": {
+      "complex": 1,
+      "simple": 4
+    },
+    "log": {
+      "complex": 1,
+      "simple": 4
+    },
+    "name": {
+      "simple": 8
+    },
+    "operations": {
+      "complex": 4,
+      "medium": 1
+    },
+    "partial": {
+      "complex": 5
+    },
+    "policy": {
+      "complex": 8,
+      "medium": 1
+    },
+    "preserve": {
+      "complex": 6
+    },
+    "prove": {
+      "complex": 6
+    },
+    "records": {
+      "complex": 7,
+      "simple": 1
+    },
+    "retries": {
+      "complex": 6
+    },
+    "rewrite": {
+      "complex": 1,
+      "medium": 5
+    },
+    "shared": {
+      "complex": 4,
+      "medium": 1
+    },
+    "support": {
+      "complex": 7
+    },
+    "times": {
+      "complex": 6,
+      "simple": 1
+    },
+    "tuesday": {
+      "medium": 1,
+      "simple": 5
+    },
+    "uncertainty": {
+      "complex": 5
+    },
+    "under": {
+      "complex": 6
+    },
+    "why": {
+      "complex": 2,
+      "medium": 14
+    }
+  },
+  "leakage_risks": [
+    "Synthetic writing patterns may make randomly split examples easier.",
+    "Group related templates and source families before splitting. Review near matches manually.",
+    "Use an independently authored benchmark outside classifier development."
+  ],
+  "length_bin_majority_fraction": 0.7142857142857143,
+  "length_bin_tier_counts": {
+    "1-79": {
+      "complex": 3,
+      "medium": 6,
+      "simple": 58
+    },
+    "160+": {
+      "complex": 63,
+      "medium": 11,
+      "simple": 18
+    },
+    "80-159": {
+      "complex": 25,
+      "medium": 74,
+      "simple": 15
+    }
+  },
+  "limitations": [
+    "Synthetic suggestions are subjective and do not measure whether either model answers correctly.",
+    "Length-bin and keyword diagnostics are descriptive, calculated on the full candidate corpus.",
+    "Token overlap misses semantic paraphrases. An overlap check alone cannot establish independence."
+  ],
+  "manifest": {
+    "dataset_version": "m04-v2",
+    "ordered_records_sha256": "494f98aea8800222f6ec2542904057beb702a33f6c57909a3cb6629eb32d57a4",
+    "rubric_version": "2.0"
+  },
+  "missing_values": 0,
+  "overall_majority_fraction": 0.3333333333333333,
+  "prompt_length_by_tier": {
+    "complex": {
+      "max": 313,
+      "mean": 189.57142857142858,
+      "median": 204,
+      "min": 57
+    },
+    "medium": {
+      "max": 202,
+      "mean": 119.72527472527473,
+      "median": 117,
+      "min": 57
+    },
+    "simple": {
+      "max": 245,
+      "mean": 89.98901098901099,
+      "median": 62,
+      "min": 19
+    }
+  },
+  "prompt_length_characters": {
+    "max": 313,
+    "mean": 133.0952380952381,
+    "median": 125,
+    "min": 19
+  },
+  "review": {
+    "effective_tier_counts": {
+      "complex": 91,
+      "medium": 91,
+      "simple": 91
+    },
+    "status_counts": {
+      "unreviewed": 273
+    }
+  },
+  "source_counts": {
+    "synthetic": 273
+  },
+  "task_by_tier": {
+    "comparison": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    },
+    "data_analysis": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    },
+    "debugging": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    },
+    "definition": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    },
+    "factual_qa": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    },
+    "logic": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    },
+    "math": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    },
+    "problem_solving": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    },
+    "programming": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    },
+    "structured_output": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    },
+    "summarization": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    },
+    "system_design": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    },
+    "transformation": {
+      "complex": 7,
+      "medium": 7,
+      "simple": 7
+    }
+  },
+  "task_counts": {
+    "comparison": 21,
+    "data_analysis": 21,
+    "debugging": 21,
+    "definition": 21,
+    "factual_qa": 21,
+    "logic": 21,
+    "math": 21,
+    "problem_solving": 21,
+    "programming": 21,
+    "structured_output": 21,
+    "summarization": 21,
+    "system_design": 21,
+    "transformation": 21
+  },
+  "template_families": {
+    "contrast_a_json_status": {
+      "members": [
+        "P238",
+        "P244"
+      ],
+      "rationale": "Single Boolean field active=true in two forms.",
+      "type": "Type A"
+    },
+    "contrast_b_cart_count": {
+      "members": [
+        "P088",
+        "P098",
+        "P102"
+      ],
+      "rationale": "Same list-summary framing. Direct list length, distinct runner-up, then an online statistic with expiry.",
+      "type": "Type B"
+    },
+    "local_time_fold": {
+      "members": [
+        "P114",
+        "P159"
+      ],
+      "rationale": "Both reason about recovering or preserving local-time fold ambiguity.",
+      "type": "family"
+    },
+    "refund_rules": {
+      "members": [
+        "P150",
+        "P153"
+      ],
+      "rationale": "Translate interacting return-policy clauses to customer-facing and internal logic.",
+      "type": "family"
+    },
+    "retry_reservation": {
+      "members": [
+        "P213",
+        "P227"
+      ],
+      "rationale": "Same booking conflict invariant extended to expiring holds and delayed confirmations.",
+      "type": "family"
+    },
+    "survey_missingness": {
+      "members": [
+        "P147",
+        "P201"
+      ],
+      "rationale": "Distinguish selection into response from outcome, then propose follow-up or sensitivity checks.",
+      "type": "family"
+    }
+  },
+  "tier_counts": {
+    "complex": 91,
+    "medium": 91,
+    "simple": 91
+  },
+  "total_records": 273,
+  "unique_template_groups": 266,
+  "warnings": []
+}

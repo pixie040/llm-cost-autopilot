@@ -1,4 +1,32 @@
-# Day 1 completion report
+# Project progress
+
+## M04-V3 — AI-assisted annotation
+
+Two AI passes assessed all 273 candidates. They matched on 266, of which 21 differ from the original suggestions. Seven tiers remain unresolved and 14 records were flagged for ambiguity. The two blank spot-check sheets cover 75 unique prompts, including all 29 priority cases. The full regression passed 77 tests. No human decisions or approved training snapshot exist. M05 training readiness remains pending. [Team README](modules/M04/README.md) · [V3 quality report](../reports/dataset_quality_v3.json)
+
+## M04-V2 annotation verification checkpoint
+
+The candidate fingerprint and all 273 per-prompt audit hashes match. All six template families pass structural checks. The accessible review CSV contains 273 unreviewed rows, and its calibration template contains no assigned tiers or reviewer IDs. The independently completed sheets and reconciled review were unavailable for verification. The full regression suite passed 69 tests. No approved snapshot was exported, and M05 training readiness remains pending. [Freeze report](../reports/m04_freeze_verification.md)
+
+## M04-V2 — Dataset quality and annotation
+
+Engineering and dataset quality work are complete. Starting regression passed 56 tests on `feature/m04-prompt-dataset` at `b988cf8`. The focused M04 suite passed 36 tests and the full regression passed 69. Build, validation of both snapshots, and SHA-256 reproducibility checks passed.
+
+V2 preserves all 273 IDs, revises 63 prompts and places 13 records into six documented families. The same in-sample character-band diagnostic fell from 84.98% to 71.43%, compared with a 33.33% majority baseline. The versioned rubric, blind calibration and conflict-aware export are available. All 273 labels remain unreviewed. Independent benchmark overlap is unverified because a benchmark was not supplied. [Change log](dataset_changelog.md) · [Annotation guide](labeling.md)
+
+## Day 2 M04 — Prompt dataset engineering
+
+M04 implementation and automated validation are complete. Day 1 was verified on local and GitHub `main` at `b988cf8` before creating `feature/m04-prompt-dataset`. The existing untracked Day 1 report was preserved.
+
+The original offline builder exposed 15 seed rows, 273 balanced synthetic candidates across 13 tasks, a blank human review CSV and a reproducible quality report. The validator found no missing fields, invalid rows, duplicates or conflicting labels. A descriptive length-band rule covered 84.98% of suggested labels, a risk to check during review. [Original quality report](../reports/dataset_quality_v1.json)
+
+The baseline passed 33 tests. The M04 suite passed 23 tests and the full suite passed 56. The focused and full M04 runs had zero failures, skips and warnings.
+
+The separate sequential CPU smoke check returned valid responses for both Qwen tags, and both reached the token cap with unfinished answers. The walkthrough records timings, token counts and sampled system RAM. [Smoke results](modules/M04.md#hardware-checks-and-m05-handoff)
+
+Both team members still need to review the suggested tiers, resolve disagreements and check template families. Classifier training readiness remains pending. [Labeling guide](labeling.md) · [M04 walkthrough and execution example](modules/M04.md)
+
+## Day 1 completion report
 
 LLM Cost Autopilot will accept a prompt, classify its complexity, route it to a local model, validate the answer and record inference measurements. Day 1 delivers the gateway entry point and component contracts. It also establishes a real HTTP probe and a deterministic client for offline development.
 
