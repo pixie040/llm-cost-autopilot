@@ -1,5 +1,13 @@
 # Project progress
 
+## M04-V3 authorized dataset freeze
+
+The team reconciled five shared differences and excluded P051. Original independent agreement remains 7/12 (58.33%). The local freeze has 272 prompts (113 simple, 75 medium, 84 complex), with 74 human-verified and 198 AI-reviewed-only labels. The full regression passed 77 tests. The M04 implementation is on GitHub main through PR #1. The final freeze still needs its follow-up GitHub checkpoint before M05 starts. [Training CSV](../data/prompts_training_ai_assisted.csv) · [Manifest](../data/prompts_training_ai_assisted_manifest.json) · [Verification report](../reports/m04_freeze_verification.md)
+
+## Earlier M04-V3 human reconciliation checkpoint
+
+Both submitted worksheets passed identity and content checks. They cover 75 unique prompts. The reviewers matched on 7 of 12 shared tiers, with five differences and no shared exclusions or unpaired rows. The full regression passed 77 tests. The original submissions are preserved. The team must reconcile the five differences, confirm P051's disposition and authorize the export before M05 can use a frozen dataset. [Verification report](../reports/m04_freeze_verification.md)
+
 ## M04-V3 — AI-assisted annotation
 
 Two AI passes assessed all 273 candidates. They matched on 266, of which 21 differ from the original suggestions. Seven tiers remain unresolved and 14 records were flagged for ambiguity. The two blank spot-check sheets cover 75 unique prompts, including all 29 priority cases. The full regression passed 77 tests. No human decisions or approved training snapshot exist. M05 training readiness remains pending. [Team README](modules/M04/README.md) · [V3 quality report](../reports/dataset_quality_v3.json)

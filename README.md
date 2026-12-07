@@ -27,7 +27,7 @@ The Day 1 smoke probe uses Qwen2.5 0.5B and 1.5B on CPU, one request at a time. 
 
 ## Build and review the M04 dataset
 
-**M04-V3 is ready for targeted human spot-checking.** Both AI passes are complete. The labels remain provisional pending human review and explicit export authorization. Start with the [M04 team README](docs/modules/M04/README.md) for the two sheets, reconciliation steps and exact V3 commands. The instructions below describe the original full-human review route.
+**M04-V3 is frozen locally.** The authorized dataset contains 272 prompts with per-label provenance. A follow-up GitHub checkpoint is pending before M05 starts from updated main. [Training CSV](data/prompts_training_ai_assisted.csv) · [Manifest](data/prompts_training_ai_assisted_manifest.json) · [Freeze verification](reports/m04_freeze_verification.md) · [M04 team README](docs/modules/M04/README.md)
 
 Run from the project root after completing the quick start.
 
@@ -51,4 +51,4 @@ $manifest = .\.venv\Scripts\python.exe -m scripts.build_dataset export-approved 
 if ($LASTEXITCODE -eq 0) { $manifest | Set-Content -Encoding utf8 data/prompts_approved_manifest.json }
 ```
 
-The export rejects pending reviews and excludes rows explicitly marked `excluded`. It requires a new output path. All current labels are synthetic suggestions pending human review. See the [dataset change log](docs/dataset_changelog.md) for fingerprints and the before-and-after results.
+This strict export checks every row of the full-human review CSV, rejects pending reviews and excludes rows explicitly marked `excluded`. It requires a new output path. The V3 AI-assisted freeze uses the separate export documented in the [M04 team README](docs/modules/M04/README.md).
