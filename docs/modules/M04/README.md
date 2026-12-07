@@ -2,12 +2,12 @@
 
 M04 prepares the prompts and difficulty labels for the future classifier. V1 created the candidate corpus. V2 improved prompt diversity, grouped related examples and added diagnostics for shortcuts such as length. V3 checked the labels twice with AI and gives the team a smaller set to review. The original candidate CSV, IDs, fingerprints, strict review records and earlier member sheets are preserved.
 
-**Current status:** 273 prompts assessed in both AI passes, zero human-verified, and no V3 training snapshot. M05 training is pending.
+**Current status:** The team authorized and froze the 272-row training dataset locally. Seven of 12 shared judgments matched independently. The team reconciled the five differences and excluded P051. The freeze follow-up still needs GitHub approval before M05 starts on main. [Training CSV](../../../data/prompts_training_ai_assisted.csv) · [Manifest](../../../data/prompts_training_ai_assisted_manifest.json) · [Verification report](../../../reports/m04_freeze_verification.md)
 
 ## Find the files
 
 - [Labeling rubric](../../labeling.md) explains how to choose simple, medium or complex. Judge the reasoning needed for the answer. A long prompt may only need a direct lookup.
-- [Member 1 spot-check sheet](../../../data/prompts_spot_check_member_1.csv) has 44 rows. [Member 2 spot-check sheet](../../../data/prompts_spot_check_member_2.csv) has 43. There are 75 unique prompts and 12 intentionally shared prompts.
+- [Member 1 submission](../../../data/completed_prompts_spot_check_member_1.csv) has 44 rows. [Member 2 submission](../../../data/completed_prompts_spot_check_member_2.csv) has 43. Preserve these original submissions and record final decisions in the [Member 1 working copy](../../../data/reconciliation/prompts_spot_check_member_1.csv) and [Member 2 working copy](../../../data/reconciliation/prompts_spot_check_member_2.csv).
 - [Candidate CSV](../../../data/prompts.csv) holds the original labels. [Blind AI input](../../../data/prompts_ai_blind.csv) shows only opaque keys and prompt text. [AI pass 1](../../../data/prompts_ai_pass_1.csv) and [AI pass 2](../../../data/prompts_ai_pass_2.csv) contain the two judgments. Wait until the independent review is complete before looking at these results.
 - [V3 quality and disagreement report](../../../reports/dataset_quality_v3.json) joins the two passes to the original IDs, prompt fingerprints, provisionals, human verification state and diagnostics. [Adjudication notes](../../../data/prompts_ai_adjudication.json) give provisional recommendations for the seven AI disagreements and one proposed exclusion.
 - [M04 learning guide](../M04.md) explains the code and why the dataset checks matter. The [change log](../../dataset_changelog.md) traces V1 through V3.
@@ -31,19 +31,21 @@ Run from the project root in PowerShell. Use `.venv311` instead of `.venv` if th
 
 ```powershell
 $python = '.\.venv\Scripts\python.exe'
+$sheets = @('--member-1', 'data/reconciliation/prompts_spot_check_member_1.csv',
+            '--member-2', 'data/reconciliation/prompts_spot_check_member_2.csv')
 & $python -m scripts.build_dataset validate
-& $python -m scripts.annotate_dataset prepare
+& $python -m scripts.annotate_dataset prepare @sheets
 & $python -m pytest -q
 ```
 
 `prepare` regenerates the report from the stored AI passes and preserves existing spot-check sheets. For separate reconciled copies, add `--member-1 <path>` and `--member-2 <path>` to the V3 commands.
 
-After both members have checked the reconciled results and explicitly agreed to use AI-only labels outside the sample, a teammate can run:
+The team authorized the current snapshot. To verify repeatability with the same reconciled sheets, use a fresh output path so the frozen CSV is preserved:
 
 ```powershell
-$manifest = & $python -m scripts.annotate_dataset export-ai-assisted --authorize-ai-assisted --output data/prompts_training_ai_assisted.csv
+$manifest = & $python -m scripts.annotate_dataset export-ai-assisted @sheets --authorize-ai-assisted --output data/prompts_training_ai_assisted_reproduction.csv
 if ($LASTEXITCODE -eq 0) {
-    $manifest | Set-Content -Encoding utf8 data/prompts_training_ai_assisted_manifest.json
+    $manifest | Set-Content -Encoding utf8 data/prompts_training_ai_assisted_reproduction_manifest.json
 }
 ```
 

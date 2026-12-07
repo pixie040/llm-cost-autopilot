@@ -1,0 +1,12 @@
+# The freeze manifest hashes these existing CSVs with CRLF line endings.
+/data/prompts_ai_blind.csv text eol=crlf
+/data/prompts_ai_pass_1.csv text eol=crlf
+/data/prompts_ai_pass_2.csv text eol=crlf
+/data/prompts_review.csv text eol=crlf
+
+# Preserve the exact reviewer submissions and frozen export bytes.
+/data/completed_prompts_spot_check_member_1.csv -text
+/data/completed_prompts_spot_check_member_2.csv -text
+/data/reconciliation/prompts_spot_check_member_1.csv -text
+/data/reconciliation/prompts_spot_check_member_2.csv -text
+/data/prompts_training_ai_assisted.csv -text

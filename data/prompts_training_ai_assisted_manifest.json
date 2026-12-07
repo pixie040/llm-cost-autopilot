@@ -1,0 +1,24 @@
+{
+  "authorization": "explicit_ai_assisted_export_flag",
+  "candidate_sha256": "494f98aea8800222f6ec2542904057beb702a33f6c57909a3cb6629eb32d57a4",
+  "excluded": {
+    "P051": "human_excluded"
+  },
+  "export_csv_sha256": "a2f3b5235f86722da88a036735cdc44485deef0a28a4b0292a1c87bbd660e982",
+  "included": 272,
+  "input_sha256": {
+    "prompts_ai_blind.csv": "83444be87e7d068dcee3ce684ec8fddbd95cb70601921a5c1d43754110aa47a1",
+    "prompts_ai_pass_1.csv": "54cee2ff71462791cd03aa774618f8a9d0177cc2e8fff6a0ddc91bc3e3900fec",
+    "prompts_ai_pass_2.csv": "6aada66e0701c9a5434824832c85854b682ca41fba042b76e0db3ce75625ccbc",
+    "prompts_review.csv": "350845936a8da05aea80e42d065fdfb2a9a8a4eff80d8cb11a41bd77770ae4e7"
+  },
+  "member_1_sheet_sha256": "2f480badf9b4014af4c2da3ae5caf0b9629e1bd5490964a76ee47fe2cf7687ac",
+  "member_2_sheet_sha256": "804ee01dc057022ba367b773a6b8480ed40d3f8ceb63d27fabfea9d2b3c638b5",
+  "ordered_records_sha256": "95fa8d9c5a6830e0a4d2aec5d557a910851d2b532859993f2cf130f783a52f7a",
+  "provenance_counts": {
+    "ai_reviewed_only": 198,
+    "human_verified": 74
+  },
+  "rubric_version": "2.0",
+  "version": "m04-v3-ai-assisted-95fa8d9c5a68"
+}
