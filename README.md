@@ -27,7 +27,7 @@ The Day 1 smoke probe uses Qwen2.5 0.5B and 1.5B on CPU, one request at a time. 
 
 ## Build and review the M04 dataset
 
-**M04-V3 is frozen locally.** The authorized dataset contains 272 prompts with per-label provenance. A follow-up GitHub checkpoint is pending before M05 starts from updated main. [Training CSV](data/prompts_training_ai_assisted.csv) · [Manifest](data/prompts_training_ai_assisted_manifest.json) · [Freeze verification](reports/m04_freeze_verification.md) · [M04 team README](docs/modules/M04/README.md)
+**M04-V3 is frozen and merged through PR #2.** The authorized dataset contains 272 prompts with per-label provenance. [Training CSV](data/prompts_training_ai_assisted.csv) · [Manifest](data/prompts_training_ai_assisted_manifest.json) · [Freeze verification](reports/m04_freeze_verification.md) · [M04 team README](docs/modules/M04/README.md)
 
 Run from the project root after completing the quick start.
 
@@ -52,3 +52,17 @@ if ($LASTEXITCODE -eq 0) { $manifest | Set-Content -Encoding utf8 data/prompts_a
 ```
 
 This strict export checks every row of the full-human review CSV, rejects pending reviews and excludes rows explicitly marked `excluded`. It requires a new output path. The V3 AI-assisted freeze uses the separate export documented in the [M04 team README](docs/modules/M04/README.md).
+
+
+## M05 complexity classifier
+
+The offline classifier compares majority and length baselines with two TF-IDF logistic regression pipelines. It predicts rubric complexity, with an estimated class probability and a version. The final test partition is reserved.
+
+From the project root after the quick start:
+
+```powershell
+.\.venv\Scripts\python.exe -m app.classifier.train
+.\.venv\Scripts\python.exe -m app.classifier.predict --prompt "Explain binary search with an example."
+```
+
+Training reuses the verified split and refuses to replace an existing model or validation report. It needs no Ollama service. Use Joblib only for trusted locally generated artifacts. [Learning guide](docs/modules/M05.md) · [Frozen split](reports/classifier_split.json) · [Validation report](reports/classifier_validation.json)

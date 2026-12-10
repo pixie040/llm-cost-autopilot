@@ -24,3 +24,10 @@ starlette==1.10.0
 typing-extensions==4.16.0
 typing-inspection==0.4.5
 uvicorn==0.55.0
+
+# M05 CPU classifier and transitive runtime dependencies.
+joblib==1.5.2
+numpy==2.2.6
+scikit-learn==1.7.2
+scipy==1.15.3
+threadpoolctl==3.6.0

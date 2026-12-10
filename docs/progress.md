@@ -1,8 +1,14 @@
 # Project progress
 
+## M05 — Traditional ML complexity classifier
+
+M05 is engineering-complete on the local M05 feature branch. The frozen M04 data merged through PR #2 and was verified unchanged. All 272 prompts were assigned to a fixed, group-aware 190/41/41 split. Four CPU approaches were fitted on training only. TF-IDF plus numeric features was selected on validation with 68.29% accuracy and 0.6648 macro F1. It recalled 12 of 13 complex prompts and misclassified one as simple. The final test was reserved without predictions.
+
+The existing 77 tests passed before changes. All 36 new focused tests and all 113 regression tests passed. The selected artifact reloaded with equivalent predictions. Labels remain a mixture of 74 human-verified and 198 AI-reviewed-only decisions. M06 should investigate weak medium recall and length shortcuts. [M05 walkthrough](modules/M05.md) · [Validation report](../reports/classifier_validation.json)
+
 ## M04-V3 authorized dataset freeze
 
-The team reconciled five shared differences and excluded P051. Original independent agreement remains 7/12 (58.33%). The local freeze has 272 prompts (113 simple, 75 medium, 84 complex), with 74 human-verified and 198 AI-reviewed-only labels. The full regression passed 77 tests. The M04 implementation is on GitHub main through PR #1. The final freeze still needs its follow-up GitHub checkpoint before M05 starts. [Training CSV](../data/prompts_training_ai_assisted.csv) · [Manifest](../data/prompts_training_ai_assisted_manifest.json) · [Verification report](../reports/m04_freeze_verification.md)
+The team reconciled five shared differences and excluded P051. Original independent agreement remains 7/12 (58.33%). The local freeze has 272 prompts (113 simple, 75 medium, 84 complex), with 74 human-verified and 198 AI-reviewed-only labels. The full regression passed 77 tests. The M04 implementation is on GitHub main through PR #1. The final freeze was merged through PR #2 before M05 started. [Training CSV](../data/prompts_training_ai_assisted.csv) · [Manifest](../data/prompts_training_ai_assisted_manifest.json) · [Verification report](../reports/m04_freeze_verification.md)
 
 ## Earlier M04-V3 human reconciliation checkpoint
 
