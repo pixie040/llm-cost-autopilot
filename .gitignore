@@ -16,3 +16,8 @@ __pycache__/
 models/
 smoke-results*.json
 .venv311/
+
+# Local benchmark responses, grading keys and hardware observations
+reports/benchmark_runs/
+private_mapping.csv
+private_attempts.csv

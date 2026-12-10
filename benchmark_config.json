@@ -1,0 +1,1 @@
+{"version":"m05-p-v1","models":["qwen2.5:1.5b-instruct","qwen2.5:3b-instruct"],"base_url":"http://localhost:11434","context":2048,"temperature":0,"seed":42,"default_budget":256,"system":"Answer the user's request.","keep_alive":0,"timeout":180}

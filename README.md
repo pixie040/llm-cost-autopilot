@@ -66,3 +66,7 @@ From the project root after the quick start:
 ```
 
 Training reuses the verified split and refuses to replace an existing model or validation report. It needs no Ollama service. Use Joblib only for trusted locally generated artifacts. [Learning guide](docs/modules/M05.md) · [Frozen split](reports/classifier_split.json) · [Validation report](reports/classifier_validation.json)
+
+## Paired capability benchmark
+
+Run two installed Ollama models sequentially and export anonymous grading sheets with the [M05-P benchmark guide](docs/modules/M05-P.md).
