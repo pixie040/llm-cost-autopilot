@@ -1,0 +1,1214 @@
+{
+  "blas_threads": 1,
+  "classifier_version": "m05-v1-tfidf-numeric-7f5ab661d9d5",
+  "dataset_sha256": "95fa8d9c5a6830e0a4d2aec5d557a910851d2b532859993f2cf130f783a52f7a",
+  "dataset_version": "m04-v3-ai-assisted-95fa8d9c5a68",
+  "excluded": {
+    "P051": "human_excluded"
+  },
+  "limitations": [
+    "Small synthetic corpus with a mixture of human-verified and AI-reviewed labels.",
+    "Prompt length can be a shortcut even for TF-IDF.",
+    "Class probabilities are uncalibrated estimates. No generation quality or routing was evaluated.",
+    "Final test membership was reserved and received no predictions."
+  ],
+  "partitions": {
+    "test": {
+      "groups": 40,
+      "provenance": {
+        "ai_reviewed_only": 30,
+        "human_verified": 11
+      },
+      "records": 41,
+      "tiers": {
+        "complex": 12,
+        "medium": 12,
+        "simple": 17
+      }
+    },
+    "train": {
+      "groups": 185,
+      "provenance": {
+        "ai_reviewed_only": 139,
+        "human_verified": 51
+      },
+      "records": 190,
+      "tiers": {
+        "complex": 59,
+        "medium": 51,
+        "simple": 80
+      }
+    },
+    "validation": {
+      "groups": 40,
+      "provenance": {
+        "ai_reviewed_only": 29,
+        "human_verified": 12
+      },
+      "records": 41,
+      "tiers": {
+        "complex": 13,
+        "medium": 12,
+        "simple": 16
+      }
+    }
+  },
+  "platform": "Windows-10-10.0.26300-SP0",
+  "reload_equivalence_verified": true,
+  "runtime_versions": {
+    "joblib": "1.5.2",
+    "numpy": "2.2.6",
+    "python": "3.11.17",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.15.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "selected": "tfidf_numeric",
+  "selection_rule": "Prefer macro F1 beyond 0.02; within 0.02 compare complex recall, then complex-to-simple errors, then prefer TF-IDF only.",
+  "split_sha256": "7f5ab661d9d5e4a07937a3f557cf48e999931be0b81733a17f3e4e20940664a5",
+  "total_fit_and_validation_seconds": 0.20141889998922125,
+  "validation": {
+    "length_only": {
+      "accuracy": 0.5609756097560976,
+      "complex_to_simple": 3,
+      "confusion_matrix": [
+        [
+          11,
+          0,
+          5
+        ],
+        [
+          9,
+          2,
+          1
+        ],
+        [
+          3,
+          0,
+          10
+        ]
+      ],
+      "converged": true,
+      "count": 41,
+      "errors": [
+        {
+          "id": "P008",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "math",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P014",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "programming",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P019",
+          "predicted_tier": "complex",
+          "provenance": "human_verified",
+          "task": "factual_qa",
+          "true_tier": "simple"
+        },
+        {
+          "id": "P056",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "math",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P061",
+          "predicted_tier": "complex",
+          "provenance": "ai_reviewed_only",
+          "task": "math",
+          "true_tier": "simple"
+        },
+        {
+          "id": "P065",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "math",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P071",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "logic",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P119",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "debugging",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P134",
+          "predicted_tier": "complex",
+          "provenance": "human_verified",
+          "task": "summarization",
+          "true_tier": "simple"
+        },
+        {
+          "id": "P142",
+          "predicted_tier": "complex",
+          "provenance": "ai_reviewed_only",
+          "task": "summarization",
+          "true_tier": "simple"
+        },
+        {
+          "id": "P182",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "comparison",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P198",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "data_analysis",
+          "true_tier": "complex"
+        },
+        {
+          "id": "P210",
+          "predicted_tier": "simple",
+          "provenance": "human_verified",
+          "task": "data_analysis",
+          "true_tier": "complex"
+        },
+        {
+          "id": "P224",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "system_design",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P228",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "system_design",
+          "true_tier": "complex"
+        },
+        {
+          "id": "P256",
+          "predicted_tier": "complex",
+          "provenance": "ai_reviewed_only",
+          "task": "problem_solving",
+          "true_tier": "simple"
+        },
+        {
+          "id": "P269",
+          "predicted_tier": "complex",
+          "provenance": "ai_reviewed_only",
+          "task": "problem_solving",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P272",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "problem_solving",
+          "true_tier": "medium"
+        }
+      ],
+      "fit_seconds": 0.004685699997935444,
+      "label_order": [
+        "simple",
+        "medium",
+        "complex"
+      ],
+      "macro_f1": 0.5131573407435477,
+      "macro_precision": 0.7010869565217391,
+      "macro_recall": 0.5411324786324786,
+      "medium_to_simple": 9,
+      "optimizer_iterations": [
+        15
+      ],
+      "per_class": {
+        "complex": {
+          "f1": 0.6896551724137931,
+          "precision": 0.625,
+          "predicted": 16,
+          "recall": 0.7692307692307693,
+          "support": 13
+        },
+        "medium": {
+          "f1": 0.2857142857142857,
+          "precision": 1.0,
+          "predicted": 2,
+          "recall": 0.16666666666666666,
+          "support": 12
+        },
+        "simple": {
+          "f1": 0.5641025641025641,
+          "precision": 0.4782608695652174,
+          "predicted": 23,
+          "recall": 0.6875,
+          "support": 16
+        }
+      },
+      "simple_to_complex": 5,
+      "subgroups": {
+        "contrasts": {
+          "contrast_a_json_status": {
+            "correct": 0,
+            "count": 0,
+            "expected_pattern": "Type A",
+            "ids": [],
+            "pattern_matched": null,
+            "predicted_tiers": []
+          },
+          "contrast_b_cart_count": {
+            "correct": 0,
+            "count": 0,
+            "expected_pattern": "Type B",
+            "ids": [],
+            "pattern_matched": null,
+            "predicted_tiers": []
+          }
+        },
+        "long_simple_at_least_160_chars": {
+          "correct": 0,
+          "count": 5
+        },
+        "provenance": {
+          "ai_reviewed_only": {
+            "correct": 14,
+            "count": 29
+          },
+          "human_verified": {
+            "correct": 9,
+            "count": 12
+          }
+        },
+        "short_complex_under_80_chars": {
+          "correct": 0,
+          "count": 0
+        },
+        "tasks": {
+          "comparison": {
+            "correct": 3,
+            "count": 4
+          },
+          "data_analysis": {
+            "correct": 2,
+            "count": 4
+          },
+          "debugging": {
+            "correct": 2,
+            "count": 3
+          },
+          "definition": {
+            "correct": 1,
+            "count": 1
+          },
+          "factual_qa": {
+            "correct": 3,
+            "count": 4
+          },
+          "logic": {
+            "correct": 2,
+            "count": 3
+          },
+          "math": {
+            "correct": 0,
+            "count": 4
+          },
+          "problem_solving": {
+            "correct": 2,
+            "count": 5
+          },
+          "programming": {
+            "correct": 0,
+            "count": 1
+          },
+          "structured_output": {
+            "correct": 1,
+            "count": 1
+          },
+          "summarization": {
+            "correct": 2,
+            "count": 4
+          },
+          "system_design": {
+            "correct": 2,
+            "count": 4
+          },
+          "transformation": {
+            "correct": 3,
+            "count": 3
+          }
+        }
+      },
+      "undefined_metric_value": 0,
+      "weighted_f1": 0.5224324315997991
+    },
+    "majority": {
+      "accuracy": 0.3902439024390244,
+      "complex_to_simple": 13,
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0
+        ],
+        [
+          13,
+          0,
+          0
+        ]
+      ],
+      "count": 41,
+      "errors": [
+        {
+          "id": "P006",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "definition",
+          "true_tier": "complex"
+        },
+        {
+          "id": "P008",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "math",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P014",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "programming",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P027",
+          "predicted_tier": "simple",
+          "provenance": "human_verified",
+          "task": "factual_qa",
+          "true_tier": "complex"
+        },
+        {
+          "id": "P030",
+          "predicted_tier": "simple",
+          "provenance": "human_verified",
+          "task": "factual_qa",
+          "true_tier": "complex"
+        },
+        {
+          "id": "P056",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "math",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P065",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "math",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P071",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "logic",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P119",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "debugging",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P120",
+          "predicted_tier": "simple",
+          "provenance": "human_verified",
+          "task": "debugging",
+          "true_tier": "complex"
+        },
+        {
+          "id": "P122",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "debugging",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P150",
+          "predicted_tier": "simple",
+          "provenance": "human_verified",
+          "task": "transformation",
+          "true_tier": "complex"
+        },
+        {
+          "id": "P153",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "transformation",
+          "true_tier": "complex"
+        },
+        {
+          "id": "P171",
+          "predicted_tier": "simple",
+          "provenance": "human_verified",
+          "task": "comparison",
+          "true_tier": "complex"
+        },
+        {
+          "id": "P182",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "comparison",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P198",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "data_analysis",
+          "true_tier": "complex"
+        },
+        {
+          "id": "P210",
+          "predicted_tier": "simple",
+          "provenance": "human_verified",
+          "task": "data_analysis",
+          "true_tier": "complex"
+        },
+        {
+          "id": "P224",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "system_design",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P228",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "system_design",
+          "true_tier": "complex"
+        },
+        {
+          "id": "P231",
+          "predicted_tier": "simple",
+          "provenance": "human_verified",
+          "task": "system_design",
+          "true_tier": "complex"
+        },
+        {
+          "id": "P245",
+          "predicted_tier": "simple",
+          "provenance": "human_verified",
+          "task": "structured_output",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P255",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "problem_solving",
+          "true_tier": "complex"
+        },
+        {
+          "id": "P258",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "problem_solving",
+          "true_tier": "complex"
+        },
+        {
+          "id": "P269",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "problem_solving",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P272",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "problem_solving",
+          "true_tier": "medium"
+        }
+      ],
+      "fit_seconds": 0.0003708999720402062,
+      "label_order": [
+        "simple",
+        "medium",
+        "complex"
+      ],
+      "macro_f1": 0.1871345029239766,
+      "macro_precision": 0.13008130081300814,
+      "macro_recall": 0.3333333333333333,
+      "medium_to_simple": 12,
+      "per_class": {
+        "complex": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 13
+        },
+        "medium": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 12
+        },
+        "simple": {
+          "f1": 0.5614035087719298,
+          "precision": 0.3902439024390244,
+          "predicted": 41,
+          "recall": 1.0,
+          "support": 16
+        }
+      },
+      "simple_to_complex": 0,
+      "subgroups": {
+        "contrasts": {
+          "contrast_a_json_status": {
+            "correct": 0,
+            "count": 0,
+            "expected_pattern": "Type A",
+            "ids": [],
+            "pattern_matched": null,
+            "predicted_tiers": []
+          },
+          "contrast_b_cart_count": {
+            "correct": 0,
+            "count": 0,
+            "expected_pattern": "Type B",
+            "ids": [],
+            "pattern_matched": null,
+            "predicted_tiers": []
+          }
+        },
+        "long_simple_at_least_160_chars": {
+          "correct": 5,
+          "count": 5
+        },
+        "provenance": {
+          "ai_reviewed_only": {
+            "correct": 12,
+            "count": 29
+          },
+          "human_verified": {
+            "correct": 4,
+            "count": 12
+          }
+        },
+        "short_complex_under_80_chars": {
+          "correct": 0,
+          "count": 0
+        },
+        "tasks": {
+          "comparison": {
+            "correct": 2,
+            "count": 4
+          },
+          "data_analysis": {
+            "correct": 2,
+            "count": 4
+          },
+          "debugging": {
+            "correct": 0,
+            "count": 3
+          },
+          "definition": {
+            "correct": 0,
+            "count": 1
+          },
+          "factual_qa": {
+            "correct": 2,
+            "count": 4
+          },
+          "logic": {
+            "correct": 2,
+            "count": 3
+          },
+          "math": {
+            "correct": 1,
+            "count": 4
+          },
+          "problem_solving": {
+            "correct": 1,
+            "count": 5
+          },
+          "programming": {
+            "correct": 0,
+            "count": 1
+          },
+          "structured_output": {
+            "correct": 0,
+            "count": 1
+          },
+          "summarization": {
+            "correct": 4,
+            "count": 4
+          },
+          "system_design": {
+            "correct": 1,
+            "count": 4
+          },
+          "transformation": {
+            "correct": 1,
+            "count": 3
+          }
+        }
+      },
+      "undefined_metric_value": 0,
+      "weighted_f1": 0.21908429610611893
+    },
+    "tfidf_numeric": {
+      "accuracy": 0.6829268292682927,
+      "complex_to_simple": 1,
+      "confusion_matrix": [
+        [
+          11,
+          3,
+          2
+        ],
+        [
+          5,
+          5,
+          2
+        ],
+        [
+          1,
+          0,
+          12
+        ]
+      ],
+      "converged": true,
+      "count": 41,
+      "errors": [
+        {
+          "id": "P008",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "math",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P019",
+          "predicted_tier": "complex",
+          "provenance": "human_verified",
+          "task": "factual_qa",
+          "true_tier": "simple"
+        },
+        {
+          "id": "P056",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "math",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P061",
+          "predicted_tier": "complex",
+          "provenance": "ai_reviewed_only",
+          "task": "math",
+          "true_tier": "simple"
+        },
+        {
+          "id": "P065",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "math",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P071",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "logic",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P119",
+          "predicted_tier": "complex",
+          "provenance": "ai_reviewed_only",
+          "task": "debugging",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P134",
+          "predicted_tier": "medium",
+          "provenance": "human_verified",
+          "task": "summarization",
+          "true_tier": "simple"
+        },
+        {
+          "id": "P181",
+          "predicted_tier": "medium",
+          "provenance": "ai_reviewed_only",
+          "task": "comparison",
+          "true_tier": "simple"
+        },
+        {
+          "id": "P198",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "data_analysis",
+          "true_tier": "complex"
+        },
+        {
+          "id": "P223",
+          "predicted_tier": "medium",
+          "provenance": "ai_reviewed_only",
+          "task": "system_design",
+          "true_tier": "simple"
+        },
+        {
+          "id": "P269",
+          "predicted_tier": "complex",
+          "provenance": "ai_reviewed_only",
+          "task": "problem_solving",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P272",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "problem_solving",
+          "true_tier": "medium"
+        }
+      ],
+      "features": {
+        "matrix_bytes": 106412,
+        "sparse": true,
+        "train_shape": [
+          190,
+          5214
+        ],
+        "vocabulary": 5207
+      },
+      "fit_seconds": 0.06458750000456348,
+      "label_order": [
+        "simple",
+        "medium",
+        "complex"
+      ],
+      "macro_f1": 0.6647509578544061,
+      "macro_precision": 0.6740196078431372,
+      "macro_recall": 0.6757478632478633,
+      "medium_to_simple": 5,
+      "optimizer_iterations": [
+        21
+      ],
+      "per_class": {
+        "complex": {
+          "f1": 0.8275862068965517,
+          "precision": 0.75,
+          "predicted": 16,
+          "recall": 0.9230769230769231,
+          "support": 13
+        },
+        "medium": {
+          "f1": 0.5,
+          "precision": 0.625,
+          "predicted": 8,
+          "recall": 0.4166666666666667,
+          "support": 12
+        },
+        "simple": {
+          "f1": 0.6666666666666666,
+          "precision": 0.6470588235294118,
+          "predicted": 17,
+          "recall": 0.6875,
+          "support": 16
+        }
+      },
+      "simple_to_complex": 2,
+      "subgroups": {
+        "contrasts": {
+          "contrast_a_json_status": {
+            "correct": 0,
+            "count": 0,
+            "expected_pattern": "Type A",
+            "ids": [],
+            "pattern_matched": null,
+            "predicted_tiers": []
+          },
+          "contrast_b_cart_count": {
+            "correct": 0,
+            "count": 0,
+            "expected_pattern": "Type B",
+            "ids": [],
+            "pattern_matched": null,
+            "predicted_tiers": []
+          }
+        },
+        "long_simple_at_least_160_chars": {
+          "correct": 2,
+          "count": 5
+        },
+        "provenance": {
+          "ai_reviewed_only": {
+            "correct": 18,
+            "count": 29
+          },
+          "human_verified": {
+            "correct": 10,
+            "count": 12
+          }
+        },
+        "short_complex_under_80_chars": {
+          "correct": 0,
+          "count": 0
+        },
+        "tasks": {
+          "comparison": {
+            "correct": 3,
+            "count": 4
+          },
+          "data_analysis": {
+            "correct": 3,
+            "count": 4
+          },
+          "debugging": {
+            "correct": 2,
+            "count": 3
+          },
+          "definition": {
+            "correct": 1,
+            "count": 1
+          },
+          "factual_qa": {
+            "correct": 3,
+            "count": 4
+          },
+          "logic": {
+            "correct": 2,
+            "count": 3
+          },
+          "math": {
+            "correct": 0,
+            "count": 4
+          },
+          "problem_solving": {
+            "correct": 3,
+            "count": 5
+          },
+          "programming": {
+            "correct": 1,
+            "count": 1
+          },
+          "structured_output": {
+            "correct": 1,
+            "count": 1
+          },
+          "summarization": {
+            "correct": 3,
+            "count": 4
+          },
+          "system_design": {
+            "correct": 3,
+            "count": 4
+          },
+          "transformation": {
+            "correct": 3,
+            "count": 3
+          }
+        }
+      },
+      "undefined_metric_value": 0,
+      "weighted_f1": 0.6689094477151668
+    },
+    "tfidf_only": {
+      "accuracy": 0.6097560975609756,
+      "complex_to_simple": 3,
+      "confusion_matrix": [
+        [
+          15,
+          0,
+          1
+        ],
+        [
+          10,
+          0,
+          2
+        ],
+        [
+          3,
+          0,
+          10
+        ]
+      ],
+      "converged": true,
+      "count": 41,
+      "errors": [
+        {
+          "id": "P006",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "definition",
+          "true_tier": "complex"
+        },
+        {
+          "id": "P008",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "math",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P014",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "programming",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P056",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "math",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P065",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "math",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P071",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "logic",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P085",
+          "predicted_tier": "complex",
+          "provenance": "ai_reviewed_only",
+          "task": "logic",
+          "true_tier": "simple"
+        },
+        {
+          "id": "P119",
+          "predicted_tier": "complex",
+          "provenance": "ai_reviewed_only",
+          "task": "debugging",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P122",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "debugging",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P153",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "transformation",
+          "true_tier": "complex"
+        },
+        {
+          "id": "P182",
+          "predicted_tier": "complex",
+          "provenance": "ai_reviewed_only",
+          "task": "comparison",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P224",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "system_design",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P245",
+          "predicted_tier": "simple",
+          "provenance": "human_verified",
+          "task": "structured_output",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P258",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "problem_solving",
+          "true_tier": "complex"
+        },
+        {
+          "id": "P269",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "problem_solving",
+          "true_tier": "medium"
+        },
+        {
+          "id": "P272",
+          "predicted_tier": "simple",
+          "provenance": "ai_reviewed_only",
+          "task": "problem_solving",
+          "true_tier": "medium"
+        }
+      ],
+      "features": {
+        "matrix_bytes": 92732,
+        "sparse": true,
+        "train_shape": [
+          190,
+          5207
+        ],
+        "vocabulary": 5207
+      },
+      "fit_seconds": 0.0527083000051789,
+      "label_order": [
+        "simple",
+        "medium",
+        "complex"
+      ],
+      "macro_f1": 0.4836829836829837,
+      "macro_precision": 0.434981684981685,
+      "macro_recall": 0.5689102564102564,
+      "medium_to_simple": 10,
+      "optimizer_iterations": [
+        11
+      ],
+      "per_class": {
+        "complex": {
+          "f1": 0.7692307692307693,
+          "precision": 0.7692307692307693,
+          "predicted": 13,
+          "recall": 0.7692307692307693,
+          "support": 13
+        },
+        "medium": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 12
+        },
+        "simple": {
+          "f1": 0.6818181818181818,
+          "precision": 0.5357142857142857,
+          "predicted": 28,
+          "recall": 0.9375,
+          "support": 16
+        }
+      },
+      "simple_to_complex": 1,
+      "subgroups": {
+        "contrasts": {
+          "contrast_a_json_status": {
+            "correct": 0,
+            "count": 0,
+            "expected_pattern": "Type A",
+            "ids": [],
+            "pattern_matched": null,
+            "predicted_tiers": []
+          },
+          "contrast_b_cart_count": {
+            "correct": 0,
+            "count": 0,
+            "expected_pattern": "Type B",
+            "ids": [],
+            "pattern_matched": null,
+            "predicted_tiers": []
+          }
+        },
+        "long_simple_at_least_160_chars": {
+          "correct": 5,
+          "count": 5
+        },
+        "provenance": {
+          "ai_reviewed_only": {
+            "correct": 14,
+            "count": 29
+          },
+          "human_verified": {
+            "correct": 11,
+            "count": 12
+          }
+        },
+        "short_complex_under_80_chars": {
+          "correct": 0,
+          "count": 0
+        },
+        "tasks": {
+          "comparison": {
+            "correct": 3,
+            "count": 4
+          },
+          "data_analysis": {
+            "correct": 4,
+            "count": 4
+          },
+          "debugging": {
+            "correct": 1,
+            "count": 3
+          },
+          "definition": {
+            "correct": 0,
+            "count": 1
+          },
+          "factual_qa": {
+            "correct": 4,
+            "count": 4
+          },
+          "logic": {
+            "correct": 1,
+            "count": 3
+          },
+          "math": {
+            "correct": 1,
+            "count": 4
+          },
+          "problem_solving": {
+            "correct": 2,
+            "count": 5
+          },
+          "programming": {
+            "correct": 0,
+            "count": 1
+          },
+          "structured_output": {
+            "correct": 0,
+            "count": 1
+          },
+          "summarization": {
+            "correct": 4,
+            "count": 4
+          },
+          "system_design": {
+            "correct": 3,
+            "count": 4
+          },
+          "transformation": {
+            "correct": 2,
+            "count": 3
+          }
+        }
+      },
+      "undefined_metric_value": 0,
+      "weighted_f1": 0.5099778270509977
+    }
+  }
+}
