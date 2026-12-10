@@ -1,5 +1,6 @@
 from functools import lru_cache
-from typing import Annotated
+from pathlib import Path
+from typing import Annotated, Literal
 
 from pydantic import AnyHttpUrl, Field, StringConstraints
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -9,6 +10,9 @@ ModelName = Annotated[str, StringConstraints(strict=True, strip_whitespace=True,
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+
+    gateway_classifier_dir: Path | None = None
+    gateway_medium_candidate: Literal["small", "strong"] = "strong"
 
     ollama_base_url: AnyHttpUrl = AnyHttpUrl("http://127.0.0.1:11434")
     ollama_small_model: ModelName = "qwen2.5:0.5b"

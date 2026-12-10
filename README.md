@@ -70,3 +70,7 @@ Training reuses the verified split and refuses to replace an existing model or v
 ## Paired capability benchmark
 
 Run two installed Ollama models sequentially and export anonymous grading sheets with the [M05-P benchmark guide](docs/modules/M05-P.md).
+
+## Early M08 mock gateway
+
+Use [the gateway learning guide](docs/modules/early-M08.md) to start FastAPI, configure the trusted classifier artifact, and try POST /gateway in Swagger. The experimental policy routes by predicted complexity and always uses mock inference.
