@@ -10,3 +10,6 @@
 /data/reconciliation/prompts_spot_check_member_1.csv -text
 /data/reconciliation/prompts_spot_check_member_2.csv -text
 /data/prompts_training_ai_assisted.csv -text
+
+# Preserve the proposed capability pilot, including embedded CSV line endings.
+/data/m05_pilot_prompts_final.csv -text
