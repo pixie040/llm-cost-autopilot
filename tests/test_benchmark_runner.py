@@ -1,4 +1,4 @@
-import json
+﻿import json
 from pathlib import Path
 
 import httpx
@@ -197,3 +197,40 @@ def test_stale_or_incomplete_approval_blocks_generation(tmp_path):
             with pytest.raises(ValueError,match="incomplete or mismatched"):
                 run(client,SAMPLE,output,Config(),mode="pilot",preflight=prior,approval=approval)
     assert not calls and not output.exists()
+
+def test_manifest_runtime_inventory(tmp_path, monkeypatch):
+    from scripts import benchmark_hardware as hw
+    import platform
+
+    monkeypatch.setattr(hw, "windows_inventory", lambda: {
+        "manufacturer":"Fixture manufacturer", "model":"Fixture laptop", "cpu_models":["Fixture CPU"],
+        "physical_cores":[4, 4], "module_bytes":[4096, 4096], "gpu_names":["Fixture GPU"]})
+    output = tmp_path/"metadata.jsonl"
+    calls = []
+    with mocked(calls) as client:
+        original = client.request
+        def inventory(method, url, **kwargs):
+            if url == "/api/tags":
+                tags = [{"name":model,"digest":model} for model in Config().models]
+                tags[0]["details"] = {"quantization_level":"Q4_fixture"}
+                return httpx.Response(200,request=httpx.Request(method,"http://localhost/api/tags"),
+                                      json={"models":tags})
+            return original(method,url,**kwargs)
+        client.request = inventory
+        manifest = run(client,SAMPLE,output,Config(),limit=1)
+        hardware = manifest["hardware"]
+        if hw.os.name == "nt":
+            assert hardware["model"] == "Fixture laptop" and hardware["installed_ram_bytes"] == 8192
+            assert hardware["physical_cpu_cores"] == 8 and hardware["gpu_names"] == ["Fixture GPU"]
+        assert hardware["python_version"] == platform.python_version()
+        assert hardware["before_execution"]["resident_tags"] == []
+        assert manifest["model_quantization"] == dict(zip(Config().models,["Q4_fixture",None]))
+        assert manifest["stream"] is False and manifest["num_gpu"] == 0
+        assert manifest["output_budgets"] == {"smoke-clock":128}
+        monkeypatch.setattr(hw, "command_output", lambda *args: None)
+        monkeypatch.setattr(hw, "windows_inventory", dict)
+        resumed = run(client,SAMPLE,output,Config(),limit=1,resume=True)
+        later = resumed["resume_environments"][0]["hardware"]
+        assert later["git_commit"] is None and later["installed_ram_bytes"] is None
+        assert later["cpu_models"] is None and later["gpu_names"] is None
+        assert resumed["hardware"] == hardware and len(calls) == 2

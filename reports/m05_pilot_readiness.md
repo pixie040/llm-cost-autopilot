@@ -62,3 +62,33 @@ Share only grading.csv with graders. Once the four exact preflight rows are avai
 ~~~powershell
 & $py -m scripts.run_benchmark --mode pilot --input data/m05_pilot_prompts_final.csv --preflight data/manual_preflight.csv --config benchmark_config.json --output reports/benchmark_runs/team-pilot.jsonl
 ~~~
+
+## Verify the execution laptop and run a real smoke
+
+Run these commands from the checked-out PR revision on the Vivobook. The manifest obtains machine information there at runtime. The installed RAM figure sums the physical memory modules reported by Windows. Available system RAM is a separate start-of-run sample. GPU names identify reported video controllers; the benchmark requests CPU execution. A blocked CIM provider, missing detail or unavailable Git checkout can leave fields null. Compare the OS inventory and Ollama tag details before the smoke.
+
+~~~powershell
+$py = '.\.venv\Scripts\python.exe'
+& $py --version
+git rev-parse HEAD
+Get-CimInstance Win32_ComputerSystem | Select-Object Manufacturer,Model,NumberOfLogicalProcessors
+Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,FreePhysicalMemory
+Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores,NumberOfLogicalProcessors
+Get-CimInstance Win32_PhysicalMemory | Select-Object Capacity
+Get-CimInstance Win32_VideoController | Select-Object Name
+$api = 'http://localhost:11434/api'
+(Invoke-RestMethod "$api/version").version
+$inventory = (Invoke-RestMethod "$api/tags").models
+$inventory | Select-Object name,digest,@{n='quantization';e={$_.details.quantization_level}}
+foreach ($tag in 'qwen2.5:1.5b-instruct','qwen2.5:3b-instruct') {
+    if ($tag -cnotin $inventory.name) { throw "Missing exact tag $tag" }
+}
+$out = "reports/benchmark_runs/vivobook-smoke-$(Get-Date -Format yyyyMMdd-HHmmss).jsonl"
+& $py -m scripts.run_benchmark --mode smoke --config benchmark_config.json --input data/benchmark_smoke.csv --output $out
+if ($LASTEXITCODE) { throw 'Smoke command failed' }
+$m = Get-Content "$out.manifest.json" -Raw | ConvertFrom-Json
+$m | ConvertTo-Json -Depth 12
+Get-Content $out | ForEach-Object { $_ | ConvertFrom-Json } | Select-Object prompt_id,model,status,residency_at_start,wall_ms
+~~~
+
+Verify four attempt outcomes. A finished schedule can contain failures or truncations. hardware.before_execution records the initial /api/ps observation, while the JSONL holds the observations immediately around each request. execution_order is the planned model-major sequence; JSONL order records actual attempts and retries. Resumes append fresh host snapshots while retaining the original. Git HEAD identifies the checkout commit; it cannot identify uncommitted edits. Model quantization comes from the exact inventory entry when Ollama supplies it. The smoke command uses the two development prompts.
