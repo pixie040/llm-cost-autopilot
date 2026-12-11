@@ -1,11 +1,12 @@
 """Public, metadata-only history contracts."""
 from datetime import datetime
-from typing import Literal
+from typing import Literal, get_args
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.answer_validation import ValidationStatus
+from app.escalation import EscalationReason
 from app.schemas.prediction import ComplexityTier
 
 ExecutionStatus = Literal["pending", "succeeded", "failed", "interrupted"]
@@ -75,6 +76,11 @@ class RequestDetail(RequestSummary):
     final_completion_tokens: int | None
     error_type: PublicError | None
 
+    @field_validator("escalation_reason")
+    @classmethod
+    def sanitize_escalation_reason(cls, value: str | None) -> str | None:
+        return value if value in get_args(EscalationReason) else None
+
     @field_validator("routing_reason")
     @classmethod
     def sanitize_routing_reason(cls, value: str | None) -> str | None:
@@ -105,6 +111,11 @@ class AttemptSummary(BaseModel):
     validation_reason: str | None
     validator_version: str | None
     error_type: PublicError | None
+
+    @field_validator("validation_rule")
+    @classmethod
+    def sanitize_validation_rule(cls, value: str | None) -> str | None:
+        return value if value in {"none", "exact_text", "json_object"} else None
 
     @field_validator("validation_reason")
     @classmethod

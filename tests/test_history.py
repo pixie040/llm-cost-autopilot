@@ -58,9 +58,10 @@ def populated(app):
                 (request_id,attempt_number,model_name,started_at,completed_at,status,simulated,validation_status)
                 VALUES(?,?,?,?,?,?,?,?)""",
                 (key,number,model,STAMP,STAMP if status=="succeeded" else None,status,key!=OLD,validation))
-        c.execute("UPDATE gateway_requests SET routing_reason='private prompt' WHERE request_id=?", (TWO,))
+        c.execute("UPDATE gateway_requests SET routing_reason='private prompt', escalation_reason='private escalation' WHERE request_id=?", (TWO,))
         c.execute("""UPDATE inference_attempts SET
-            finish_reason='private answer', validation_reason='private prompt' WHERE request_id=?""", (TWO,))
+            finish_reason='private answer', validation_reason='private prompt',
+            validation_rule='private expectation' WHERE request_id=?""", (TWO,))
     return app
 
 
@@ -116,12 +117,12 @@ def test_trace_and_privacy(populated, monkeypatch):
             detail = detail_response.json()
             assert detail["initial_model"] == SMALL and detail["final_model"] == STRONG
             assert detail["final_validation_status"] == "PASS" and detail["escalation_performed"] is True
-            assert detail["final_completion_tokens"] is detail["routing_reason"] is None
+            assert detail["final_completion_tokens"] is detail["routing_reason"] is detail["escalation_reason"] is None
             attempts = (await client.get(f"/requests/{TWO}/attempts")).json()["items"]
             assert [a["attempt_number"] for a in attempts] == [1,2]
             assert [a["validation_status"] for a in attempts] == ["FAIL","PASS"]
             assert attempts[1]["attempt_id"] == detail["final_attempt_id"]
-            assert all(a["finish_reason"] is a["validation_reason"] is None for a in attempts)
+            assert all(a["finish_reason"] is a["validation_reason"] is a["validation_rule"] is None for a in attempts)
             assert all(a["latency_ms"] is a["load_duration_ms"] is a["truncated"] is None for a in attempts)
             assert len((await client.get(f"/requests/{ONE}/attempts")).json()["items"]) == 1
             past = (await client.get(f"/requests/{OLD}")).json()
@@ -137,7 +138,7 @@ def test_trace_and_privacy(populated, monkeypatch):
             page = (await client.get(f"/requests/{TWO}/attempts?limit=1")).json()
             assert page["next_offset"] == 1 and page["items"][0]["attempt_number"] == 1
             assert not {"prompt", "prompt_fingerprint", "final_response", "error_message"} & detail.keys()
-            assert all(private not in detail_response.text for private in ("private prompt","private hash","private answer"))
+            assert all(private not in detail_response.text for private in ("private prompt","private hash","private answer","private escalation"))
     asyncio.run(exercise())
 
 
@@ -194,4 +195,62 @@ def test_read_connection_closes_and_storage_failure_is_generic(app, monkeypatch)
                 db.execute("DROP TABLE inference_attempts")
             reply = await client.get("/requests")
             assert reply.status_code == 503 and reply.json() == {"detail":"History storage unavailable"}
+    asyncio.run(exercise())
+
+def test_attempt_page_holds_snapshot_across_concurrent_finalization(populated, monkeypatch):
+    from contextlib import contextmanager
+
+    database = populated.state.gateway_repository.database
+    connection = database.connection
+    committed = []
+
+    def finish_during_read(statement):
+        if "FROM inference_attempts WHERE request_id=" not in statement or committed:
+            return
+        # A separate connection commits after the history transaction has read the request.
+        with connection() as writer, writer:
+            writer.execute("BEGIN IMMEDIATE")
+            writer.execute("""UPDATE inference_attempts SET status='succeeded',completed_at=?,validation_status='PASS'
+                WHERE request_id=? AND attempt_number=2""", (STAMP,PENDING))
+            writer.execute("""UPDATE gateway_requests SET status='succeeded',completed_at=?,final_model=?
+                WHERE request_id=?""", (STAMP,STRONG,PENDING))
+        committed.append(True)
+
+    @contextmanager
+    def traced():
+        with connection() as db:
+            db.set_trace_callback(finish_during_read)
+            yield db
+
+    async def exercise():
+        async with connect(populated) as client:
+            monkeypatch.setattr(database,"connection",traced)
+            before = await client.get(f"/requests/{PENDING}/attempts")
+            assert committed and before.status_code==200
+            assert before.json()["items"][1]["status"] == "pending"
+            assert before.json()["items"][1]["validation_status"] is None
+            after = await client.get(f"/requests/{PENDING}/attempts")
+            assert after.json()["items"][1]["validation_status"] == "PASS"
+            detail = (await client.get(f"/requests/{PENDING}")).json()
+            assert detail["status"] == "succeeded" and detail["final_validation_status"] == "PASS"
+            assert detail["final_attempt_id"] == after.json()["items"][1]["attempt_id"]
+
+    asyncio.run(exercise())
+
+
+def test_final_model_and_validation_follow_returned_first_answer(populated):
+    database = populated.state.gateway_repository.database
+    with database.transaction() as writer:
+        writer.execute("UPDATE gateway_requests SET final_model=? WHERE request_id=?", (SMALL,TWO))
+
+    async def exercise():
+        async with connect(populated) as client:
+            detail = (await client.get(f"/requests/{TWO}")).json()
+            attempts = (await client.get(f"/requests/{TWO}/attempts")).json()["items"]
+            assert detail["final_attempt_id"] == attempts[0]["attempt_id"]
+            assert detail["final_validation_status"] == "FAIL" and detail["escalation_performed"] is True
+            page = await client.get("/requests",params={"model":SMALL,"validation_status":"FAIL",
+                                                       "escalation_performed":"true"})
+            assert [row["request_id"] for row in page.json()["items"]] == [TWO]
+
     asyncio.run(exercise())
