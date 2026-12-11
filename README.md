@@ -78,3 +78,7 @@ Use [the gateway learning guide](docs/modules/early-M08.md) to start FastAPI, co
 ## M09 gateway persistence
 
 The mock gateway records request and attempt metadata in local SQLite. Prompt and response storage are disabled by default. See the [M09 learning guide](docs/modules/M09.md) for configuration, database inspection, and tests.
+
+## M10 deterministic answer validation
+
+An optional gateway answer contract checks exact text or JSON object structure. See the [M10 learning guide](docs/modules/M10.md) for examples, outcome meanings and schema migration.
