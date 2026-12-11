@@ -1,56 +1,55 @@
-# M05-P final review and proposed approval package
+# M05-P consolidated pilot approval package
 
-## Blinded smoke grading
+**Team approval pending.** Review [candidate v2](../data/m05_pilot_prompts_candidate_v2.csv) against the [original teammate submission](../data/m05_pilot_prompts_final.csv). The original is byte-identical at SHA-256 923fbf1e1688c3d8c6f215133ed5110f2a6d96aa6d2e9901efb9cac683b4b5e6. Candidate v2 is separately versioned at 7d4234231d3e31f1e5ac458b5eb77e7d6df67b7277b05ae7ef008d10e596444a and has no approval. The expected_answer and essential_requirements columns give task-specific grading criteria for each of the 30 prompts. The existing runner sends only prompt and common system text, plus generation options. Candidate text ranges from 83 to 475 characters. It retains 10 prompts per tier, exact budgets of 256/512/1024, distinct IDs and template groups, and a mix of language, domain knowledge, quantitative reasoning, coding and design.
 
-Reviewed the submitted grading_completed.csv read-only. SHA-256 7d8a22b6b314d7a3fac27dc50a66101e76795397f2fa1c6cae856c546e81bc8c. All required legacy columns exist. Four distinct anonymous IDs cover the two expected prompts twice each. Prompt text matches the smoke fixture exactly. All answers and notes are populated, and the sheet contains no model column or explicit model identification in its text. The original answer bytes cannot be compared with the inference export without additional evidence. No private mapping was consulted.
+## Original-to-candidate review
 
-The score cells use spreadsheet whole-number decimals. The totals in sheet order are 6, 5, 4 and 6, averaging 5.25/6. Mean correctness is 2.00/2, completeness 1.75/2 and instruction-following 1.50/2. Critical errors marked No in all four rows.
+- S03 invoice extraction becomes compass expansion. S04 arithmetic becomes sign interpretation. S05 Python length becomes musical rest. S06 time conversion becomes punctuation recall. S07 list sorting becomes accessibility example. These substitutions retire the previously flagged reasoning patterns on development-side evidence. They do not establish categorical semantic independence from the sealed set.
+- S09 discount arithmetic becomes BCC visibility. S10 filtering active rows becomes draft status interpretation. These retire additional surface similarities to the known arithmetic and active=true preflight summaries.
+- M01 sample statistic becomes coverage bias, remedy and explanation. M02 retains the intended accounting distinction, using an explicitly consumed cleaning service and removing inventory ambiguity. M02 still belongs to accounting recognition and merits controlled review if the reviewers have evidence of a related task.
+- M05 single off-by-one repair becomes mutation-during-iteration diagnosis with order and identity constraints. M07 one counting operation becomes incident reconstruction with duplicate events and open state. M10 a single mean becomes observed comparison, missingness bias and corroboration.
+- C07 duplicate demonstration becomes per-key multiset aggregation with general algorithm, rationale and boundary case. C08 distinguishes local persistence from external provider effects and requires safety when provider reconciliation is unavailable. C10 familiar proof becomes a constrained assignment with uniqueness, general matching and an impossibility certificate.
+- C01 reference clarifies the parallel branch slack. C05 includes initialization and the one-stream/empty-stream complexity boundary. Remaining prompt/reference text was retained after review, with explicit essentials added for every row. Correct alternative algorithms with honestly stated complexity are eligible when they satisfy the prompt. The median prompt, for example, does not mandate logarithmic updates.
+- Every row records whether its content is retained from the teammate submission, AI-revised, or retains the prompt with an AI-revised reference. The original authorship claim remains unverified. Complexity judgments are rubric proposals pending approval, with no reweighting from model outcomes.
 
-- a87b2d64 and 4d6eb07c, clock, 6 each. Both give 4 hours 30 minutes. The question requires the duration. Both provisionally pass on content.
-- 29c30f16, note, 5. It directly asks for Tuesday fern watering, but contains three sentences. It provisionally fails the essential two-sentence requirement despite its score.
-- 2b6648b1, note, 4. It narrates the intention instead of addressing the neighbor and consists of one sentence. It provisionally fails on both total and essential compliance.
+## AI-assisted blinded smoke review
 
-These are content checks against the teammate's notes, with no changes to the original grades. Under structured validation the legacy sheet records three UNVERIFIED and one FAIL, because the essential field is absent. The two provisional clock passes and the three-sentence note failure require human confirmation in the new field. This is an AI-assisted audit, not a second independent grading.
+Independent content assessment by AI, recorded separately from the human CSV. The original grading_completed.csv was read-only, SHA-256 7d8a22b6b314d7a3fac27dc50a66101e76795397f2fa1c6cae856c546e81bc8c. Four unique anonymous IDs cover two prompts twice each. Prompt text matches the smoke input. Notes and answer text are present. No mapping was accessed. Scores below are correctness/completeness/instruction-following.
 
-## Vivobook evidence pending
+- a87b2d64cacb4e9882105b5d34c2c029: 2/2/2, critical No, essentials Yes, provisional PASS. Computes the requested four hours and thirty minutes, gives the complete duration and follows the open answer format. No score difference.
+- 29c30f16e4a54172b0c92fcb271df3e0: 2/2/1, critical No, essentials No, provisional FAIL. Correct action, recipient and Tuesday, and a complete direct note. Three sentences violate the exact two-sentence instruction. No score difference.
+- 2b6648b15ed249efb8a54e68c76c514a: 2/1/1, critical No, essentials No, provisional FAIL. Fern watering on Tuesday is factually aligned. It describes asking instead of providing a direct note, and only one sentence is present. No score difference.
+- 4d6eb07c358f44f09e27def04a5d0c79: 2/2/2, critical No, essentials Yes, provisional PASS. Directly states the complete correct duration. No score difference.
 
-Available: grading_completed.csv. Missing for this run: vivobook-smoke.jsonl, vivobook-smoke.jsonl.manifest.json, the Vivobook export.json and the smoke resume verification output (before/after JSONL hashes or equivalent). Existing local export metadata belongs to mock runs. The sheet corroborates grading coverage only. Actual schedule identities, attempts and status, finish reasons, raw response fidelity, token rates, wall/server/loading durations, residency, Vivobook hardware, Ollama version/digests, effective payload parity, export fingerprint and no-duplicate resume all await coordinator verification.
+All essential judgments above are AI-assisted additions. The human sheet left that field absent. Its validator outcomes remain three UNVERIFIED and one FAIL.
 
-A separate coordinator should compare the four original source records, manifest, input fixtures, original blinded export and export fingerprint, and return only aggregate counts and consistency outcomes. Keep source JSONL and any model-linked evidence away from blind reviewers. For resume, compare the same completed-run JSONL SHA-256 before and after normal resume. Keep grading copies separate from the source materials.
+## Proposed final rubric
 
-## Proposed official rubric, pending team approval
+- Correctness 0: wrong core answer or untenable method. 1: partly valid with a material factual, calculation or reasoning defect. 2: correct core answer and reasoning for the task.
+- Completeness 0: most requested substance missing. 1: meaningful partial response with an omission. 2: all requested substantive components present.
+- Instruction-following 0: disregards the requested deliverable or major constraints. 1: fulfills the main request with a material instruction deviation. 2: follows all explicit constraints.
+- Critical error Yes covers a materially harmful recommendation, fabricated decisive evidence, or a defect that would invalidate real use of the answer (for example blindly reissuing an uncertain charge). Record the exact defect. Minor formatting alone is not a critical error.
+- Essential requirements are the candidate CSV criteria, including explicitly mandatory output form. Cosmetic formatting has no penalty. Penalize strict format violations under instruction-following and mark essentials No where the prompt made the format mandatory. Accept logically equivalent answers or robust alternative implementations.
+- PASS requires at least 5/6, correctness 2, no critical error and all essentials met, with notes and completed fields. A known disqualifier is FAIL. Otherwise missing evidence is UNVERIFIED. Grade assessable truncated/unknown-text answers as received and retain the status. Missing or unusable answers from infrastructure failures are UNVERIFIED, count as no pass on fixed denominators, and make their pair inconclusive.
+- Two reviewers score independently on the blinded sheet. Compare by anonymous ID, preserve both originals, reconcile disagreements by citing the rubric and specific evidence, document the adjudication, and leave unresolved outcomes UNVERIFIED. Reveal model identities only after consensus grades are locked.
 
-Score correctness, completeness and instruction-following from 0 to 2. Require Yes/No for critical_error and essential_requirements_met, plus explanatory notes. Before generation, agree on essential task checks for each prompt. Accept logically equivalent answers. PASS requires total at least 5, correctness 2, critical error No, essential requirements Yes and completed grading fields. A known disqualifier yields FAIL even if another field is blank. Otherwise missing judgments are UNVERIFIED. Blank values are never interpreted as No or Yes. Future exports include an empty essential_requirements_met column. Legacy sheets remain readable. The CLI checks format and applies recorded scores, flags and notes. It does not infer scores or judge answer content.
+## Leakage, artifacts and preflight
 
-## Pilot prompt decisions
+The original, candidate and frozen artifacts were checked using the repository loader. Frozen CSV SHA-256 a2f3b5235f86722da88a036735cdc44485deef0a28a4b0292a1c87bbd660e982. Manifest SHA-256 8ed2f223d9b64366beb3b60fdd2a290be3f749d5634ecef53751425fbeaf25db. The runner verified 190/41/41 membership at split SHA-256 7f5ab661d9d5e4a07937a3f557cf48e999931be0b81733a17f3e4e20940664a5. Zero candidate ID, exact/normalized, declared group or sequence flags across 1,230 comparisons. Declared grouping and lexical similarity cannot establish paraphrase independence. Development-side comparison retires six flagged task patterns via replacement, with revised M02 still flagged for controlled accounting-family review. New candidate labels and references were not developed from sealed contents.
 
-Existing detailed reference findings are in [pilot readiness](m05_pilot_readiness.md). All the following decisions remain pending human approval. Preserve the supplied CSV until a separate revised version is explicitly approved.
+The project docs and reports contain summaries only for the exact four manual prompts sought: JSON-only active=true, arithmetic totaling Rs 110, second-largest distinct Python value and the even-square parity proof. No exact manifest found. Once supplied, preserve its exact text and groups; run the approval precheck below to compare pilot against both pools. A coordinator should also run the same sealed check with the four preflight rows as input and no preflight pool, then inspect family/paraphrase relations privately. Return only aggregate results and candidate IDs, never sealed text or labels.
 
-| Prompt ID | Concern | Proposed resolution | Revision needed | Grading impact | Approval |
-|---|---|---|---|---|---|
-| S03, S05, S06, S07, M01 | Broad sealed-topic flags | Compare task structure privately | Only if a close variant is confirmed | Keep format, expression-only, calculation, list-only and statistic/parameter requirements, respectively | Pending |
-| S04 | Sealed-topic and possible arithmetic preflight overlap | Compare exact preflight and operations | Replace if related | If retained, require arithmetic and result | Pending |
-| M02 | Sealed-topic flag and inventory accounting ambiguity | Review privately and clarify whether goods were consumed | Proposed clarification | Credit justified inventory qualifications and require both recognition timings | Pending |
-| M05, M07, M10 | Possibly simple | Recheck tiers against rubric and preserve balance | Depends on review | Require corrected loop with rationale, 40%, and 25 excluding missing values, respectively | Pending |
-| C07 | Possibly medium | Review the narrow SQL task | Depends on review | Require duplicate example with both row counts and explanation | Pending |
-| C10 | Named proof may reward recall | Decide whether it tests intended reasoning | Depends on review | Require finite-list construction and omitted divisor contradiction | Pending |
-| C08 | Local idempotency does not guarantee the external effect | Clarify provider idempotency or authoritative reconciliation before retry, with bounded retries and status reporting | Reference/rubric clarification proposed | Grade the uncertain external effect separately from local deduplication | Pending |
-| All rows | Authorship unverified | Confirm authorship, assistance and reuse with contributor | Metadata revision depends on evidence | None | Pending |
+The completed grading sheet was the only Vivobook artifact found. The coordinator still needs the original vivobook-smoke.jsonl, its .manifest.json, associated export.json and resume evidence (before/after JSONL hashes). Privately verify the source hash, four prompt/model combinations, prompt/response fidelity, completion and performance observations, environment, identity and payload parity. Report only blinded-safe aggregate results. Do not send a private mapping to graders.
 
-## Leakage and preflight
+## Proposed go/no-go and remaining human decisions
 
-Authorized M04 fingerprints matched the [readiness report](m05_pilot_readiness.md). The runner reverified 190/41/41 membership with split SHA-256 7f5ab661d9d5e4a07937a3f557cf48e999931be0b81733a17f3e4e20940664a5. No automatic flags across 30 × 41 exact/normalized text, ID, declared family and sequence-similarity comparisons. Broad human review flags above remain open. Automatic checks cannot establish semantic independence.
+- Smaller model at least 7/10 simple passes. Stronger at least 21/30 overall and 5/10 complex. Stronger minus smaller passes across the same 20 medium/complex slots at least 3. At least 27/30 pairs have two conclusive PASS/FAIL grades. Zero OOM attempts including retries under approved conditions. Keep fixed denominators.
+- Latency: among simple rows, include latest attempts only when both are conclusive PASS, status completed, positive finite client wall_ms, and both observed the same known residency_at_start state (both resident or both not_resident), under the same approved host, Ollama build, settings and keep-alive. Exclude missing or unmatched data and report counts by reason and residency. Require at least five eligible pairs. Divide the sum of smaller wall_ms by the sum of stronger wall_ms on those exact pairs. Ratio at most 0.80 passes; above 0.80 fails; fewer than five is inconclusive. This is measured latency under matched conditions. Do not tune the cutoff after results.
+- Both teammates must review candidate v2, provenance, exact exclusions, controlled leakage findings, reference essentials, rubric, digests, effective configuration, host and residency plan, and all cutoffs. Record both decisions on the Vivobook experiment fingerprint before generation. No approval was recorded here.
 
-Exact preflight wording still pending for JSON-only active=true, arithmetic totaling ₹110, second-largest distinct Python value and the even-square parity proof. Verify all four original records and close variants against the pilot and sealed set. Report any confirmed prior exposure privately, without test text or labels. Summaries alone cannot establish exclusion or exposure.
+## Verification record
 
-## Team approval checklist and proposed go/no-go
-
-- [ ] Final 30 prompts with provenance, verified references, task-specific essential requirements and final grading rubric.
-- [ ] Four exact preflight exclusions and human semantic review of all leakage flags.
-- [ ] Effective configuration, per-prompt budgets 256/512/1024 by tier, exact model tags and digests, laptop conditions and residency plan.
-- [ ] Proposed criteria agreed before generation. Smaller model passes at least 7/10 simple. Stronger passes at least 21/30 overall and 5/10 complex. Stronger passes minus smaller passes across medium and complex is at least 3. At least 27/30 pairs have conclusive grades for both answers. Zero out-of-memory failures.
-- [ ] Proposed efficiency criterion: on simple prompts with conclusive PASS and completed latest attempts for both models, divide the sum of smaller-model wall_ms by the sum of stronger-model wall_ms for the same prompts. Require ratio at most 0.80 over at least five pairs under the approved residency settings. Otherwise mark the efficiency result inconclusive if fewer than five pairs, or no-go if the ratio exceeds 0.80. Report pair count and residency alongside the ratio. This measures observed latency, without a cost claim.
-- [ ] Both teammates explicitly approve on the actual experiment fingerprint. No human approval fields have been populated.
+All 31 focused and 158 regression tests passed. Captured 30 paired candidate payloads before HTTP dispatch: each pair matched except for the model tag, with exact row budgets and no references or essential requirements sent. Effective config hash ee524065b6c9c17aeeac403b919f82dd5d5c9bbc3807a9afed25cc13c3eef584. The proposed run uses qwen2.5:1.5b-instruct followed by qwen2.5:3b-instruct, temperature 0, seed 42, context 2048, CPU execution, disabled streaming, keep_alive 0, timeout 180 seconds and the shared system instruction from benchmark_config.json.
 
 ## Verified CLI handoff
 
@@ -72,7 +71,7 @@ After exact preflight arrives, run the precheck. A printed experiment SHA256 and
 
 ~~~powershell
 $pilot = 'reports/benchmark_runs/official-pilot.jsonl'
-$pilotArgs = @('--mode','pilot','--input','data/m05_pilot_prompts_final.csv','--preflight','data/manual_preflight.csv','--config','benchmark_config.json','--output',$pilot)
+$pilotArgs = @('--mode','pilot','--input','data/m05_pilot_prompts_candidate_v2.csv','--preflight','data/manual_preflight.csv','--config','benchmark_config.json','--output',$pilot)
 & $py -m scripts.run_benchmark @pilotArgs
 ~~~
 
@@ -90,5 +89,3 @@ $approval = 'reports/benchmark_runs/official-approval.json'
 ~~~
 
 Give each reviewer a copy of grading.csv only. Keep the private mapping with the coordinator.
-
-Verification on the PR branch: 145 baseline tests passed. After the change, 31 focused benchmark and grading tests passed in 44.32 seconds, and all 158 regression tests passed in 56.42 seconds. The benchmark suite uses mock inference and covers the approval gate.
