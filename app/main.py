@@ -10,6 +10,7 @@ from app.config import Settings, get_settings
 from app.database import Database
 from app.request_repository import GatewayRepository
 from app.gateway import router as gateway_router
+from app.history import router as history_router
 
 
 class HealthResponse(BaseModel):
@@ -37,6 +38,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.get("/health", response_model=HealthResponse)(health_check)
     app.include_router(gateway_router)
+    app.include_router(history_router)
     return app
 
 

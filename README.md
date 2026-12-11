@@ -86,3 +86,7 @@ An optional gateway answer contract checks exact text or JSON object structure. 
 ## M11 bounded mock escalation
 
 The gateway can opt into one experimental escalation after an eligible deterministic validation failure. See the [M11 learning guide](docs/modules/M11.md) for setup, outcomes and SQLite migration.
+
+## M12 request history
+
+Browse recent gateway requests and inspect their attempts through read-only endpoints. See the [M12 learning guide](docs/modules/M12.md) for query parameters, privacy boundaries and examples.
