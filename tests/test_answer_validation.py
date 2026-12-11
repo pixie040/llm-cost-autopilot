@@ -45,7 +45,7 @@ def test_m09_migration(tmp_path):
     database.initialize()
     database.initialize()
     with database.connection() as db:
-        assert db.execute("PRAGMA user_version").fetchone()[0] == 3
+        assert db.execute("PRAGMA user_version").fetchone()[0] == 4
         assert tuple(db.execute("SELECT request_id,status FROM gateway_requests").fetchone()) == ("old","succeeded")
         assert tuple(db.execute("SELECT status,validation_status FROM inference_attempts").fetchone()) == ("succeeded",None)
 

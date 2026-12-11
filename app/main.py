@@ -9,6 +9,7 @@ from starlette.concurrency import run_in_threadpool
 from app.config import Settings, get_settings
 from app.database import Database
 from app.request_repository import GatewayRepository
+from app.feedback import router as feedback_router
 from app.gateway import router as gateway_router
 from app.history import router as history_router
 
@@ -39,6 +40,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.get("/health", response_model=HealthResponse)(health_check)
     app.include_router(gateway_router)
     app.include_router(history_router)
+    app.include_router(feedback_router)
     return app
 
 

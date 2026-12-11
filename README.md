@@ -90,3 +90,7 @@ The gateway can opt into one experimental escalation after an eligible determini
 ## M12 request history
 
 Browse recent gateway requests and inspect their attempts through read-only endpoints. See the [M12 learning guide](docs/modules/M12.md) for query parameters, privacy boundaries and examples.
+
+## M13 user feedback
+
+Rate the answer returned for a gateway request through the local feedback API. See the [M13 learning guide](docs/modules/M13.md) for setup, attribution, migration and comment privacy.
