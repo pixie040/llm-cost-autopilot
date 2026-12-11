@@ -4,55 +4,24 @@ from functools import lru_cache
 from pathlib import Path
 from time import perf_counter
 from typing import Annotated, Literal, Protocol
-from uuid import UUID, uuid4
+from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
-from app.answer_validation import AnswerContract, AnswerValidation, ValidationStatus, validate_answer
+from app.answer_validation import AnswerValidation, validate_answer
 from app.classifier.predict import ClassifierError, ComplexityClassifier
 from app.classifier.train import MODEL_DIR
 from app.database import PersistenceError
 from app.escalation import (
     ELIGIBLE_FAILURES, MAX_ATTEMPTS, SMALL, STRONG, EscalationPolicy,
-    EscalationReason, ExperimentalEscalationPolicy,
+    ExperimentalEscalationPolicy,
 )
 from app.request_repository import GatewayRepository
 from app.llm import InferenceError, InferenceTimeout, MalformedResponse, ModelUnavailable
 from app.llm.mock_client import MockLLMClient
 from app.schemas import ComplexityTier, ModelResponse, PromptRequest, RoutingDecision
-
-class GatewayRequest(PromptRequest):
-    answer_contract: AnswerContract | None = None
-
-
-class EscalationDetails(BaseModel):
-    enabled: bool
-    performed: bool
-    reason: EscalationReason
-    policy_version: str
-    initial_model: str
-    final_model: str
-    attempt_count: int
-    max_attempts: int
-    initial_validation_status: ValidationStatus
-    final_validation_status: ValidationStatus
-
-
-class GatewayResponse(BaseModel):
-    request_id: UUID
-    predicted_complexity: ComplexityTier
-    classifier_confidence: float = Field(ge=0, le=1)
-    selected_model: str
-    routing_reason: str
-    routing_policy_version: str
-    generated_response: str
-    processing_latency_ms: float = Field(ge=0, allow_inf_nan=False)
-    simulated: Literal[True]
-    answer_validation: AnswerValidation
-    escalation: EscalationDetails | None = None
-
+from app.schemas.gateway import EscalationDetails, GatewayRequest, GatewayResponse
 
 @dataclass(frozen=True)
 class Route:

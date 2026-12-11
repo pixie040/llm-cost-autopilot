@@ -98,3 +98,18 @@ Rate the answer returned for a gateway request through the local feedback API. S
 ## M14 gateway analytics
 
 Read aggregate request, model, time-series and hypothetical cost metrics from local SQLite. See the [M14 learning guide](docs/modules/M14.md) for metric definitions, filters and missing-data behavior.
+
+## M15 Streamlit dashboard
+
+Start the two local services from separate PowerShell windows after the quick start. In the backend window, set GATEWAY_CLASSIFIER_DIR to a trusted classifier directory before startup if you want to submit prompts.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+~~~
+
+~~~powershell
+$env:DASHBOARD_API_BASE_URL = 'http://127.0.0.1:8000'
+.\.venv\Scripts\python.exe -m streamlit run dashboard/streamlit_app.py --server.address 127.0.0.1 --server.port 8501
+~~~
+
+Open http://127.0.0.1:8501. See the [M15 learning guide](docs/modules/M15.md) for the walkthrough, contract details and test commands.
