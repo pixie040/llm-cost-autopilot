@@ -82,3 +82,7 @@ The mock gateway records request and attempt metadata in local SQLite. Prompt an
 ## M10 deterministic answer validation
 
 An optional gateway answer contract checks exact text or JSON object structure. See the [M10 learning guide](docs/modules/M10.md) for examples, outcome meanings and schema migration.
+
+## M11 bounded mock escalation
+
+The gateway can opt into one experimental escalation after an eligible deterministic validation failure. See the [M11 learning guide](docs/modules/M11.md) for setup, outcomes and SQLite migration.
