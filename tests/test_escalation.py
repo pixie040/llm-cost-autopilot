@@ -165,3 +165,27 @@ def test_cancellation_and_concurrent_requests(tmp_path):
 def test_policy_rejects_unknown_reason():
     validation = AnswerValidation(status="FAIL",rule="json_object",reason="unknown")
     assert ExperimentalEscalationPolicy(True).decide(SMALL, validation) == "ineligible_failure"
+
+@pytest.mark.parametrize("wrong_model", [True, False])
+def test_invalid_adapter_provenance_cannot_escalate(tmp_path, wrong_model):
+    async def answer(prompt, model):
+        raise AssertionError("Unexpected fallback fixture")
+
+    app, _ = setup(tmp_path, True, SMALL, answer)
+    calls = []
+
+    class BadAdapter:
+        async def generate(self, prompt, model):
+            calls.append(model)
+            return ModelResponse(model=STRONG if wrong_model else model, response="bad",
+                                 simulated=wrong_model, latency_ms=0)
+
+    app.dependency_overrides[get_mock_client] = BadAdapter
+    reply = asyncio.run(exchange(app, lambda client: client.post("/gateway", json=PAYLOAD)))
+    assert reply.status_code == 502 and calls == [SMALL]
+    repository = app.state.gateway_repository
+    key = reply.headers["X-Request-ID"]
+    attempt, = repository.get_attempts(key)
+    assert attempt["model_name"] == SMALL and attempt["status"] == "failed"
+    assert attempt["validation_status"] is None and attempt["error_type"] == "MalformedResponse"
+    assert repository.get_request(key)["final_model"] is None

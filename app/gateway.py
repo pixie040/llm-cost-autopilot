@@ -19,7 +19,7 @@ from app.escalation import (
     EscalationReason, ExperimentalEscalationPolicy,
 )
 from app.request_repository import GatewayRepository
-from app.llm import InferenceError, InferenceTimeout, ModelUnavailable
+from app.llm import InferenceError, InferenceTimeout, MalformedResponse, ModelUnavailable
 from app.llm.mock_client import MockLLMClient
 from app.schemas import ComplexityTier, ModelResponse, PromptRequest, RoutingDecision
 
@@ -144,6 +144,8 @@ async def gateway(request: GatewayRequest, policy: Annotated[RoutingPolicy, Depe
         inference_started = perf_counter()
         try:
             result = await client.generate(request.prompt, model)
+            if result.model != model or not result.simulated:
+                raise MalformedResponse("Mock result does not match the requested simulated attempt")
         except InferenceError as exc:
             attempt_latency = (perf_counter() - inference_started) * 1000
             status, message = inference_failure(exc)
