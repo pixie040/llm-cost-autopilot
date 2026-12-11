@@ -13,6 +13,7 @@ class Settings(BaseSettings):
 
     gateway_database_path: Path = Path("var/gateway.sqlite3")
     gateway_escalation_enabled: bool = False
+    gateway_store_feedback_comments: bool = False
     gateway_store_prompts: bool = False
     gateway_store_responses: bool = False
     gateway_classifier_dir: Path | None = None

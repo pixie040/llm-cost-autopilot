@@ -5,7 +5,7 @@ from contextlib import closing, contextmanager
 from pathlib import Path
 from time import monotonic, sleep
 
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 BUSY_TIMEOUT_SECONDS = 5
 M09_SCHEMA = (
     """CREATE TABLE gateway_requests (
@@ -66,7 +66,7 @@ class Database:
         self._enable_wal()
         with self.transaction() as connection:
             version = connection.execute("PRAGMA user_version").fetchone()[0]
-            if version not in (0, 1, 2, SCHEMA_VERSION):
+            if version not in (0, 1, 2, 3, SCHEMA_VERSION):
                 raise PersistenceError("Unsupported SQLite schema version")
             if version == 0:
                 for statement in M09_SCHEMA:
@@ -85,6 +85,20 @@ class Database:
                 connection.execute("ALTER TABLE gateway_requests ADD COLUMN final_model TEXT")
                 connection.execute("ALTER TABLE gateway_requests ADD COLUMN escalation_reason TEXT")
                 connection.execute("ALTER TABLE gateway_requests ADD COLUMN escalation_policy_version TEXT")
+                version = 3
+            if version == 3:
+                connection.execute(
+                    """CREATE TABLE request_feedback (
+                        request_id TEXT PRIMARY KEY NOT NULL,
+                        attempt_number INTEGER NOT NULL,
+                        rating TEXT NOT NULL CHECK(rating IN ('helpful','unhelpful')),
+                        comment TEXT CHECK(comment IS NULL OR length(comment) BETWEEN 1 AND 1000),
+                        created_at TEXT NOT NULL,
+                        updated_at TEXT NOT NULL,
+                        FOREIGN KEY(request_id, attempt_number)
+                            REFERENCES inference_attempts(request_id, attempt_number)
+                    )"""
+                )
                 connection.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
 
 
