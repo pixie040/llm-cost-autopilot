@@ -1,5 +1,7 @@
 import asyncio
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
+from threading import Barrier
 from uuid import uuid4
 
 import httpx
@@ -46,8 +48,8 @@ def seed_returned(app, *, selected=SMALL):
     return key
 
 
-@pytest.mark.parametrize("second_passes", [True, False])
-def test_feedback_tracks_returned_gateway_attempt(tmp_path, second_passes, monkeypatch):
+@pytest.mark.parametrize("validation", ["PASS", "FAIL", "UNVERIFIED"])
+def test_feedback_tracks_returned_gateway_attempt(tmp_path, validation, monkeypatch):
     app = make_app(tmp_path)
     calls = []
 
@@ -59,7 +61,7 @@ def test_feedback_tracks_returned_gateway_attempt(tmp_path, second_passes, monke
     class Mock:
         async def generate(self, prompt, model):
             calls.append(model)
-            text = "correct" if model == STRONG and second_passes else "private answer"
+            text = "correct" if model == STRONG and validation == "PASS" else "private answer"
             return ModelResponse(model=model, response=text, simulated=True, latency_ms=0)
 
     def forbidden(*args):
@@ -73,12 +75,12 @@ def test_feedback_tracks_returned_gateway_attempt(tmp_path, second_passes, monke
         async with connect(app) as client:
             answer = await client.post("/gateway", json={
                 "prompt":"private prompt",
-                "answer_contract":{"kind":"exact_text","expected":"correct"},
+                "answer_contract": None if validation == "UNVERIFIED" else {"kind":"exact_text","expected":"correct"},
             })
             assert answer.status_code == 200
             body = answer.json()
             key = body["request_id"]
-            assert calls == ["route",SMALL,STRONG]
+            assert calls == (["route",SMALL] if validation == "UNVERIFIED" else ["route",SMALL,STRONG])
             app.dependency_overrides[get_policy] = forbidden
             app.dependency_overrides[get_mock_client] = forbidden
             path = f"/requests/{key}/feedback"
@@ -86,8 +88,8 @@ def test_feedback_tracks_returned_gateway_attempt(tmp_path, second_passes, monke
             created = await client.put(path,json={"rating":"helpful"})
             assert created.status_code == 201
             record = created.json()
-            assert record["model"] == body["selected_model"] == (STRONG if second_passes else SMALL)
-            assert record["attempt_number"] == (2 if second_passes else 1) and record["simulated"]
+            assert record["model"] == body["selected_model"] == (STRONG if validation == "PASS" else SMALL)
+            assert record["attempt_number"] == (2 if validation == "PASS" else 1) and record["simulated"]
             assert record["source"] == "user_feedback" and not record["has_comment"]
             assert "private" not in created.text and "correct" not in created.text
             updated = await client.put(path,json={"rating":"unhelpful"})
@@ -96,10 +98,10 @@ def test_feedback_tracks_returned_gateway_attempt(tmp_path, second_passes, monke
             assert updated.json()["attempt_id"] == record["attempt_id"]
             assert updated.json() == (await client.get(path)).json()
             detail = (await client.get(f"/requests/{key}")).json()
-            assert detail["final_validation_status"] == ("PASS" if second_passes else "FAIL")
+            assert detail["final_validation_status"] == validation
             assert detail["final_attempt_id"] == record["attempt_id"]
             assert "rating" not in detail
-            assert calls == ["route",SMALL,STRONG]
+            assert calls == (["route",SMALL] if validation == "UNVERIFIED" else ["route",SMALL,STRONG])
 
     asyncio.run(exercise())
 
@@ -148,7 +150,9 @@ def test_enabled_comments_are_stored_but_never_serialized(tmp_path):
             comment = "quote ' and newline\ntext"
             result = await client.put(path,json={"rating":"helpful","comment":comment})
             assert result.status_code == 201 and result.json()["has_comment"]
-            assert "quote" not in (await client.get(path)).text
+            for read_path in (path, "/requests", f"/requests/{key}", f"/requests/{key}/attempts"):
+                response = await client.get(read_path)
+                assert response.status_code == 200 and "quote" not in response.text
             with app.state.gateway_repository.database.connection() as db:
                 assert db.execute("SELECT comment FROM request_feedback").fetchone()[0] == comment
             result = await client.put(path,json={"rating":"unhelpful"})
@@ -195,7 +199,14 @@ def test_v3_migration_and_conflict_preserve_existing_trace(tmp_path):
         assert conn.execute("PRAGMA user_version").fetchone()[0] == 3
         assert conn.execute("PRAGMA table_info(request_feedback)").fetchone()["name"] == "existing"
         conn.execute("DROP TABLE request_feedback")
-    Database(db.path).initialize()
+    gate = Barrier(8)
+
+    def initialize(_: int) -> None:
+        gate.wait(timeout=10)
+        Database(db.path).initialize()
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        list(pool.map(initialize, range(8)))
     with db.connection() as conn:
         assert conn.execute("PRAGMA user_version").fetchone()[0] == 4
         assert tuple(conn.execute("SELECT * FROM gateway_requests").fetchone()) == before_request
@@ -203,3 +214,21 @@ def test_v3_migration_and_conflict_preserve_existing_trace(tmp_path):
     with pytest.raises(PersistenceError):
         with db.transaction() as conn:
             conn.execute("INSERT INTO request_feedback VALUES(?,3,'helpful',NULL,'x','x')",(key,))
+
+
+@pytest.mark.parametrize("comments_enabled", [False, True])
+def test_invalid_feedback_never_echoes_submitted_comment(tmp_path, comments_enabled):
+    app = make_app(tmp_path, comments=comments_enabled)
+
+    async def exercise():
+        async with connect(app) as client:
+            key = seed_returned(app)
+            path = f"/requests/{key}/feedback"
+            sensitive = "private feedback payload"
+            for body in ({"comment": sensitive}, {"rating":"helpful", "comment":sensitive*100},
+                         {"rating":"helpful", "comment":{"invalid":sensitive}}):
+                response = await client.put(path, json=body)
+                assert response.status_code == 422 and sensitive not in response.text
+            assert (await client.get(path)).status_code == 404
+
+    asyncio.run(exercise())

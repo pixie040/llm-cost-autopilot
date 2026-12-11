@@ -1,14 +1,33 @@
 """Local feedback API. These endpoints depend only on SQLite and settings."""
+from collections.abc import Awaitable, Callable
 from typing import Annotated
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.routing import APIRoute
 
 from app.database import PersistenceError
 from app.feedback_repository import FeedbackIneligible, FeedbackNotFound, FeedbackRepository
 from app.schemas.feedback import FeedbackInput, FeedbackRecord
 
-router = APIRouter(prefix="/requests/{request_id}/feedback", tags=["User feedback"],
+class FeedbackRoute(APIRoute):
+    def get_route_handler(self) -> Callable[[Request], Awaitable[Response]]:
+        handler = super().get_route_handler()
+
+        async def without_submitted_values(request: Request) -> Response:
+            try:
+                return await handler(request)
+            except RequestValidationError as exc:
+                # Some default errors contain the complete submitted body.
+                detail = [{"loc": error["loc"], "type": error["type"], "msg": error["msg"]}
+                          for error in exc.errors()]
+                raise HTTPException(422, detail=detail) from exc
+
+        return without_submitted_values
+
+
+router = APIRouter(prefix="/requests/{request_id}/feedback", tags=["User feedback"], route_class=FeedbackRoute,
                    responses={503: {"description": "Feedback storage unavailable"}})
 
 
