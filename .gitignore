@@ -21,3 +21,9 @@ smoke-results*.json
 reports/benchmark_runs/
 private_mapping.csv
 private_attempts.csv
+
+# SQLite runtime files, including sidecars and the default local database directory
+/var/
+*.db-*
+*.sqlite-*
+*.sqlite3-*

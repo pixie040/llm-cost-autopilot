@@ -11,6 +11,9 @@ ModelName = Annotated[str, StringConstraints(strict=True, strip_whitespace=True,
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
+    gateway_database_path: Path = Path("var/gateway.sqlite3")
+    gateway_store_prompts: bool = False
+    gateway_store_responses: bool = False
     gateway_classifier_dir: Path | None = None
     gateway_medium_candidate: Literal["small", "strong"] = "strong"
 
