@@ -90,3 +90,19 @@ def test_parallel_writes(database):
         ids = list(pool.map(insert,range(20)))
     assert len(set(ids)) == 20
     assert all(repository.get_request(key)["status"] == "pending" for key in ids)
+
+def test_simultaneous_initialization_of_new_database(tmp_path):
+    from threading import Barrier
+
+    path = tmp_path / "first-start.sqlite3"
+    gate = Barrier(8)
+
+    def initialize(_: int) -> None:
+        gate.wait(timeout=10)
+        Database(path).initialize()
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        list(pool.map(initialize, range(8)))
+    with Database(path).connection() as connection:
+        assert connection.execute("PRAGMA user_version").fetchone()[0] == 1
+        assert connection.execute("SELECT count(*) FROM gateway_requests").fetchone()[0] == 0

@@ -3,8 +3,10 @@ import sqlite3
 from collections.abc import Iterator
 from contextlib import closing, contextmanager
 from pathlib import Path
+from time import monotonic, sleep
 
 SCHEMA_VERSION = 1
+BUSY_TIMEOUT_SECONDS = 5
 SCHEMA = (
     """CREATE TABLE gateway_requests (
         request_id TEXT PRIMARY KEY NOT NULL,
@@ -42,7 +44,7 @@ class Database:
     @contextmanager
     def connection(self) -> Iterator[sqlite3.Connection]:
         try:
-            with closing(sqlite3.connect(self.path, timeout=5, isolation_level=None)) as connection:
+            with closing(sqlite3.connect(self.path, timeout=BUSY_TIMEOUT_SECONDS, isolation_level=None)) as connection:
                 connection.row_factory = sqlite3.Row
                 connection.execute("PRAGMA foreign_keys = ON")
                 yield connection
@@ -61,9 +63,7 @@ class Database:
             self.path.parent.mkdir(parents=True, exist_ok=True)
         except OSError as exc:
             raise PersistenceError("Could not create SQLite directory") from exc
-        with self.connection() as connection:
-            if connection.execute("PRAGMA journal_mode = WAL").fetchone()[0] != "wal":
-                raise PersistenceError("SQLite WAL could not be enabled")
+        self._enable_wal()
         with self.transaction() as connection:
             version = connection.execute("PRAGMA user_version").fetchone()[0]
             if version == SCHEMA_VERSION:
@@ -73,3 +73,22 @@ class Database:
             for statement in SCHEMA:
                 connection.execute(statement)
             connection.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+
+
+    def _enable_wal(self) -> None:
+        # The initial journal-mode transition can report BUSY before SQLite's
+        # normal busy handler waits. Retry only this idempotent startup operation.
+        deadline = monotonic() + BUSY_TIMEOUT_SECONDS
+        while True:
+            try:
+                with self.connection() as connection:
+                    mode = connection.execute("PRAGMA journal_mode = WAL").fetchone()[0]
+                if mode != "wal":
+                    raise PersistenceError("SQLite WAL could not be enabled")
+                return
+            except PersistenceError as exc:
+                code = getattr(exc.__cause__, "sqlite_errorcode", 0)
+                remaining = deadline - monotonic()
+                if code & 0xff not in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED) or remaining <= 0:
+                    raise
+                sleep(min(0.05, remaining))
