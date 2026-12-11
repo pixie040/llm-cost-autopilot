@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from hashlib import sha256
-from sqlite3 import Cursor
+from sqlite3 import Connection, Cursor
 from typing import Literal
 
 from app.answer_validation import AnswerValidation
@@ -56,34 +56,65 @@ class GatewayRepository:
     def finish(self, request_id: str, total_latency_ms: float, *, attempt_number: int | None = None,
                attempt_latency_ms: float | None = None, response: ModelResponse | None = None,
                validation: AnswerValidation | None = None,
-               error: tuple[str, str] | None = None) -> None:
-        if (response is None) == (error is None) or (response is not None and attempt_number is None):
+               error: tuple[str, str] | None = None, final_response: ModelResponse | None = None,
+               escalation_reason: str | None = None, escalation_policy_version: str | None = None) -> None:
+        if (response is None and error is None) or (response is not None and attempt_number is None):
             raise ValueError("Provide a response with an attempt, or a failure")
         if validation is not None and response is None:
             raise ValueError("Answer validation requires a generated response")
-        status: Literal["succeeded", "failed"] = "succeeded" if response is not None else "failed"
+        status: Literal["succeeded", "failed"] = "failed" if error else "succeeded"
+        selected = (final_response or response) if not error else None
         error_type, error_message = error or (None, None)
         completed = utc_now()
         with self.database.transaction() as connection:
             if attempt_number is not None:
-                require_pending(connection.execute(
-                    """UPDATE inference_attempts SET completed_at=?, status=?, latency_ms=?,
-                    prompt_tokens=?, completion_tokens=?, error_type=?, error_message=?,
-                    validation_status=?, validation_rule=?, validation_reason=?, validator_version=?
-                    WHERE request_id=? AND attempt_number=? AND status='pending'""",
-                    (completed, status, attempt_latency_ms, response.input_tokens if response else None,
-                     response.output_tokens if response else None, error_type, error_message,
-                     validation.status if validation else None, validation.rule if validation else None,
-                     validation.reason if validation else None, validation.validator_version if validation else None,
-                     request_id, attempt_number),
-                ))
+                self._finish_attempt(connection, request_id, attempt_number, completed,
+                                     attempt_latency_ms, response, validation, error)
             require_pending(connection.execute(
                 """UPDATE gateway_requests SET completed_at=?, status=?, total_latency_ms=?,
-                final_response=?, error_type=?, error_message=? WHERE request_id=? AND status='pending'""",
+                final_response=?, error_type=?, error_message=?, final_model=?,
+                escalation_reason=COALESCE(?, escalation_reason),
+                escalation_policy_version=COALESCE(?, escalation_policy_version)
+                WHERE request_id=? AND status='pending'""",
                 (completed, status, total_latency_ms,
-                 response.response if response and self.store_responses else None,
-                 error_type, error_message, request_id),
+                 selected.response if selected and self.store_responses else None,
+                 error_type, error_message, selected.model if selected else None,
+                 escalation_reason, escalation_policy_version, request_id),
             ))
+
+    def reserve_escalation(self, request_id: str, response: ModelResponse, validation: AnswerValidation,
+                           latency_ms: float, model: str, reason: str, policy_version: str) -> None:
+        completed = utc_now()
+        with self.database.transaction() as connection:
+            self._finish_attempt(connection, request_id, 1, completed, latency_ms, response, validation, None)
+            require_pending(connection.execute(
+                """UPDATE gateway_requests SET escalation_reason=?, escalation_policy_version=?
+                WHERE request_id=? AND status='pending'""",
+                (reason, policy_version, request_id),
+            ))
+            connection.execute(
+                """INSERT INTO inference_attempts
+                (request_id, attempt_number, model_name, started_at, status, simulated)
+                SELECT request_id, 2, ?, ?, 'pending', simulated FROM gateway_requests WHERE request_id=?""",
+                (model, utc_now(), request_id),
+            )
+
+    @staticmethod
+    def _finish_attempt(connection: Connection, request_id: str, number: int, completed: str,
+                        latency_ms: float | None, response: ModelResponse | None,
+                        validation: AnswerValidation | None, error: tuple[str, str] | None) -> None:
+        error_type, error_message = error or (None, None)
+        require_pending(connection.execute(
+            """UPDATE inference_attempts SET completed_at=?, status=?, latency_ms=?,
+            prompt_tokens=?, completion_tokens=?, error_type=?, error_message=?,
+            validation_status=?, validation_rule=?, validation_reason=?, validator_version=?
+            WHERE request_id=? AND attempt_number=? AND status='pending'""",
+            (completed, "succeeded" if response is not None else "failed", latency_ms,
+             response.input_tokens if response else None, response.output_tokens if response else None,
+             error_type, error_message, validation.status if validation else None,
+             validation.rule if validation else None, validation.reason if validation else None,
+             validation.validator_version if validation else None, request_id, number),
+        ))
 
     def get_request(self, request_id: str) -> dict | None:
         with self.database.connection() as connection:
