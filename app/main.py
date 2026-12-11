@@ -6,6 +6,7 @@ from pydantic import BaseModel
 
 from starlette.concurrency import run_in_threadpool
 
+from app.analytics import router as analytics_router
 from app.config import Settings, get_settings
 from app.database import Database
 from app.request_repository import GatewayRepository
@@ -41,6 +42,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(gateway_router)
     app.include_router(history_router)
     app.include_router(feedback_router)
+    app.include_router(analytics_router)
     return app
 
 

@@ -94,3 +94,7 @@ Browse recent gateway requests and inspect their attempts through read-only endp
 ## M13 user feedback
 
 Rate the answer returned for a gateway request through the local feedback API. See the [M13 learning guide](docs/modules/M13.md) for setup, attribution, migration and comment privacy.
+
+## M14 gateway analytics
+
+Read aggregate request, model, time-series and hypothetical cost metrics from local SQLite. See the [M14 learning guide](docs/modules/M14.md) for metric definitions, filters and missing-data behavior.
