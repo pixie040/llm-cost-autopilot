@@ -12,9 +12,11 @@ from starlette.concurrency import run_in_threadpool
 
 from app.classifier.predict import ClassifierError, ComplexityClassifier
 from app.classifier.train import MODEL_DIR
+from app.database import PersistenceError
+from app.request_repository import GatewayRepository
 from app.llm import InferenceError, InferenceTimeout, ModelUnavailable
 from app.llm.mock_client import MockLLMClient
-from app.schemas import ComplexityTier, Prediction, PromptRequest, RoutingDecision
+from app.schemas import ComplexityTier, PromptRequest, RoutingDecision
 
 SMALL = "qwen2.5:1.5b-instruct"
 STRONG = "qwen2.5:3b-instruct"
@@ -37,6 +39,7 @@ class Route:
     decision: RoutingDecision
     confidence: float
     policy_version: str
+    classifier_version: str | None = None
 
 
 class RoutingPolicy(Protocol):
@@ -54,7 +57,7 @@ class ExperimentalComplexityPolicy:
     medium_candidate: Literal["small", "strong"]
 
     def route(self, request: PromptRequest) -> Route:
-        prediction: Prediction = load_classifier(self.model_dir).predict_complexity(request.prompt)
+        prediction = load_classifier(self.model_dir).predict_complexity(request.prompt)
         tier = prediction.tier
         if tier == ComplexityTier.MEDIUM:
             model = SMALL if self.medium_candidate == "small" else STRONG
@@ -65,7 +68,7 @@ class ExperimentalComplexityPolicy:
             model, reason = STRONG, "Complex complexity selects the stronger candidate."
         decision = RoutingDecision(tier=tier, selected_model=model,
                                    reason=f"Experimental, unvalidated policy. {reason}")
-        return Route(decision, prediction.confidence, "experimental-complexity-v1")
+        return Route(decision, prediction.confidence, "experimental-complexity-v1", prediction.classifier_version)
 
 
 def get_policy(request: Request) -> RoutingPolicy:
@@ -78,6 +81,18 @@ def get_mock_client() -> MockLLMClient:
     return MockLLMClient()
 
 
+def get_repository(request: Request) -> GatewayRepository:
+    return request.app.state.gateway_repository
+
+
+def inference_failure(error: InferenceError) -> tuple[int, str]:
+    if isinstance(error, ModelUnavailable):
+        return 503, "Mock candidate unavailable"
+    if isinstance(error, InferenceTimeout):
+        return 504, "Mock inference timed out"
+    return 502, "Mock inference failed"
+
+
 router = APIRouter()
 
 
@@ -86,24 +101,49 @@ router = APIRouter()
              description="Experimental complexity routing with offline mock inference. "
                          "Model suitability and routing quality are unvalidated.",
              responses={502: {"description": "Mock inference failed"},
-                        503: {"description": "Classifier or candidate unavailable"},
+                        503: {"description": "Classifier, candidate or persistence unavailable"},
                         504: {"description": "Mock inference timeout"}})
 async def gateway(request: PromptRequest, policy: Annotated[RoutingPolicy, Depends(get_policy)],
-                  client: Annotated[MockLLMClient, Depends(get_mock_client)]) -> GatewayResponse:
+                  client: Annotated[MockLLMClient, Depends(get_mock_client)],
+                  repository: Annotated[GatewayRepository, Depends(get_repository)]) -> GatewayResponse:
     started = perf_counter()
+    request_id = uuid4()
+    key = str(request_id)
+
+    def elapsed_ms() -> float:
+        return (perf_counter() - started) * 1000
+
     try:
-        route = await run_in_threadpool(policy.route, request)
-        result = await client.generate(request.prompt, route.decision.selected_model)
-    except ClassifierError as exc:
-        raise HTTPException(503, "Complexity classifier unavailable") from exc
-    except ModelUnavailable as exc:
-        raise HTTPException(503, "Mock candidate unavailable") from exc
-    except InferenceTimeout as exc:
-        raise HTTPException(504, "Mock inference timed out") from exc
-    except InferenceError as exc:
-        raise HTTPException(502, "Mock inference failed") from exc
-    return GatewayResponse(request_id=uuid4(), predicted_complexity=route.decision.tier,
-                           classifier_confidence=route.confidence, selected_model=result.model,
-                           routing_reason=route.decision.reason, routing_policy_version=route.policy_version,
-                           generated_response=result.response, simulated=result.simulated,
-                           processing_latency_ms=(perf_counter()-started)*1000)
+        await run_in_threadpool(repository.create, key, request.prompt, simulated=True)
+        try:
+            route = await run_in_threadpool(policy.route, request)
+        except ClassifierError as exc:
+            message = "Complexity classifier unavailable"
+            await run_in_threadpool(repository.finish, key, elapsed_ms(),
+                                    error=("ClassifierError", message))
+            raise HTTPException(503, message, headers={"X-Request-ID": key}) from exc
+
+        await run_in_threadpool(repository.start_attempt, key, route.decision, route.confidence,
+                                route.classifier_version, route.policy_version)
+        inference_started = perf_counter()
+        try:
+            result = await client.generate(request.prompt, route.decision.selected_model)
+        except InferenceError as exc:
+            attempt_latency = (perf_counter() - inference_started) * 1000
+            status, message = inference_failure(exc)
+            await run_in_threadpool(repository.finish, key, elapsed_ms(), attempt_number=1,
+                                    attempt_latency_ms=attempt_latency, error=(type(exc).__name__, message))
+            raise HTTPException(status, message, headers={"X-Request-ID": key}) from exc
+
+        attempt_latency = (perf_counter() - inference_started) * 1000
+        response = GatewayResponse(
+            request_id=request_id, predicted_complexity=route.decision.tier,
+            classifier_confidence=route.confidence, selected_model=result.model,
+            routing_reason=route.decision.reason, routing_policy_version=route.policy_version,
+            generated_response=result.response, simulated=result.simulated, processing_latency_ms=elapsed_ms(),
+        )
+        await run_in_threadpool(repository.finish, key, response.processing_latency_ms,
+                                attempt_number=1, attempt_latency_ms=attempt_latency, response=result)
+    except PersistenceError as exc:
+        raise HTTPException(503, "Gateway persistence unavailable", headers={"X-Request-ID": key}) from exc
+    return response
