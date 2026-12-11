@@ -92,3 +92,5 @@ Get-Content $out | ForEach-Object { $_ | ConvertFrom-Json } | Select-Object prom
 ~~~
 
 Verify four attempt outcomes. A finished schedule can contain failures or truncations. hardware.before_execution records the initial /api/ps observation, while the JSONL holds the observations immediately around each request. execution_order is the planned model-major sequence; JSONL order records actual attempts and retries. Resumes append fresh host snapshots while retaining the original. Git HEAD identifies the checkout commit; it cannot identify uncommitted edits. Model quantization comes from the exact inventory entry when Ollama supplies it. The smoke command uses the two development prompts.
+
+See the [final blinded smoke review and proposed approval package](m05_pilot_approval.md) for grading validation, unresolved decisions and current execution instructions.

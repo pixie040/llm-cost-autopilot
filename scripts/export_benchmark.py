@@ -39,7 +39,7 @@ def export(results: Path, destination: Path, seed: int, analysis: bool = False) 
         mapping.append(dict(answer_id=anon,prompt_id=r["prompt_id"],model=r["model"],phase=r["phase"],
                             attempt=r["attempt"],status=r["status"]))
     write_csv(destination/"grading.csv",["answer_id","prompt_id","prompt","response","correctness",
-              "completeness","instruction_following","critical_error","notes"],grades)
+              "completeness","instruction_following","critical_error","essential_requirements_met","notes"],grades)
     write_csv(destination/"private_mapping.csv",["answer_id","prompt_id","model","phase","attempt","status"],mapping)
     if analysis:
         flattened = [{k:json.dumps(v,ensure_ascii=False) if isinstance(v,(list,dict)) else v
