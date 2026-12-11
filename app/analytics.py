@@ -8,6 +8,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 
 from app import analytics_service
+from app.answer_validation import reject_constant, unique_object
 from app.analytics_repository import AnalyticsRepository
 from app.database import PersistenceError
 from app.schemas.analytics import (
@@ -31,7 +32,9 @@ def get_shadow_pricing(request: Request) -> ShadowPricing | None:
     if path is None:
         return None
     try:
-        return ShadowPricing.model_validate(json.loads(path.read_text(encoding="utf-8-sig"), parse_float=Decimal))
+        raw = json.loads(path.read_text(encoding="utf-8-sig"), parse_float=Decimal,
+                         object_pairs_hook=unique_object, parse_constant=reject_constant)
+        return ShadowPricing.model_validate(raw)
     except (OSError, ValueError) as exc:
         raise HTTPException(503, "Shadow pricing configuration unavailable") from exc
 

@@ -9,6 +9,8 @@ from app.schemas.analytics import (
     TimeBucket, TimeseriesQuery, ValidationCounts,
 )
 
+INPUT_USAGE = "typeof(a.prompt_tokens)='integer' AND a.prompt_tokens>=0"
+OUTPUT_USAGE = "typeof(a.completion_tokens)='integer' AND a.completion_tokens>=0"
 RETURNED = "status='succeeded' AND completed_at IS NOT NULL AND final_model IS NOT NULL"
 
 
@@ -122,8 +124,10 @@ def models(snapshot: Snapshot, query: AnalyticsQuery) -> AnalyticsModels:
     for row in snapshot.rows(f"""
         SELECT c.simulated,a.model_name AS model,count(*) AS attempts,
         sum(a.status='succeeded') AS succeeded,sum(a.status='failed') AS failed,
-        sum(a.prompt_tokens) AS input_tokens,sum(a.completion_tokens) AS output_tokens,
-        count(a.prompt_tokens) AS input_samples,count(a.completion_tokens) AS output_samples,
+        sum(CASE WHEN {INPUT_USAGE} THEN a.prompt_tokens END) AS input_tokens,
+        sum(CASE WHEN {OUTPUT_USAGE} THEN a.completion_tokens END) AS output_tokens,
+        count(CASE WHEN {INPUT_USAGE} THEN 1 END) AS input_samples,
+        count(CASE WHEN {OUTPUT_USAGE} THEN 1 END) AS output_samples,
         {validation_counts("a.validation_status", "a.status='succeeded'")}
         {ATTEMPT_SOURCE} GROUP BY c.simulated,a.model_name
     """):
@@ -175,8 +179,7 @@ def costs(snapshot: Snapshot, query: AnalyticsQuery, pricing: ShadowPricing | No
         , usage AS (
             SELECT c.simulated,a.request_id,a.model_name,a.prompt_tokens,a.completion_tokens,
                    a.completed_at IS NOT NULL AND a.status IN ('succeeded','failed') AS executed,
-                   a.prompt_tokens IS NOT NULL AND a.prompt_tokens>=0
-                       AND a.completion_tokens IS NOT NULL AND a.completion_tokens>=0 AS has_usage,
+                   ({INPUT_USAGE}) AND ({OUTPUT_USAGE}) AS has_usage,
                    coalesce(a.model_name IN ({placeholders}),0) AS has_rate
             {ATTEMPT_SOURCE}
         ), eligible AS (SELECT *, executed AND has_usage AND has_rate AS estimated FROM usage)

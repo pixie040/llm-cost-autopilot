@@ -287,3 +287,51 @@ def test_rounding_and_historical_validation_coverage(tmp_path):
             assert Decimal(costs[1]["complete_total"]) == Decimal(0)
             assert Decimal(costs[0]["complete_total"]) == Decimal("0.00000002")
     asyncio.run(exercise())
+
+@pytest.mark.parametrize("rate_json", [
+    '{"version":"v","currency":"USD","rates":{"fixture":{"input_per_million":1,"input_per_million":2,"output_per_million":1}}}',
+    '{"version":"v","currency":"USD","rates":{"fixture":{"input_per_million":1,"output_per_million":1}," fixture":{"input_per_million":2,"output_per_million":1}}}',
+])
+def test_ambiguous_pricing_keys_are_rejected(tmp_path, rate_json):
+    path = tmp_path / "invalid-pricing.json"
+    path.write_text(rate_json,encoding="utf8")
+    app = make_app(tmp_path,path)
+
+    async def exercise():
+        async with connect(app) as client:
+            reply = await client.get("/analytics/costs",params=FILTER)
+            assert reply.status_code == 503
+            assert reply.json() == {"detail":"Shadow pricing configuration unavailable"}
+            assert (await client.get("/analytics/models",params=FILTER)).status_code == 200
+    asyncio.run(exercise())
+
+
+def test_invalid_usage_is_excluded_and_second_timeout_is_not_recovery(tmp_path):
+    path = tmp_path / "pricing.json"
+    path.write_text('{"version":"fixture","currency":"USD","rates":{'
+                    f'"{SMALL}":{{"input_per_million":1,"output_per_million":2}}'
+                    '}}',encoding="utf8")
+    app = make_app(tmp_path,path)
+
+    async def exercise():
+        async with connect(app) as client:
+            with app.state.gateway_repository.database.transaction() as db:
+                request(db,1,status="failed",escalation=True)
+                attempt(db,1,validation="FAIL",usage=(1.25,4))
+                attempt(db,1,2,model=STRONG,status="failed")
+                request(db,2,final=SMALL)
+                attempt(db,2,validation="PASS",usage=(5,"unknown"))
+            observed = FILTER | {"simulated":"true"}
+            data = (await client.get("/analytics/summary",params=observed)).json()["groups"][0]
+            assert data["requests"]["escalations"] == 1
+            assert data["recovery_eligible"] == 1 and data["contract_recoveries"] == 0
+            assert data["recovery_rate"] == 0 and data["after_escalation"]["missing"] == 1
+            response = await client.get("/analytics/models",params=observed)
+            assert response.status_code == 200
+            model = next(row for row in response.json()["models"] if row["model"] == SMALL)
+            assert (model["input_tokens"],model["input_samples"]) == (5,1)
+            assert (model["output_tokens"],model["output_samples"]) == (4,1)
+            costs = (await client.get("/analytics/costs",params=observed)).json()["groups"][0]
+            assert costs["missing_usage_attempts"] == costs["excluded_attempts"] == 3
+            assert costs["estimated_subtotal"] is costs["complete_total"] is None
+    asyncio.run(exercise())

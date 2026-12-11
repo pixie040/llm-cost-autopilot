@@ -160,7 +160,7 @@ class AnalyticsTimeseries(BaseModel):
 
 
 Rate = Annotated[Decimal, Field(ge=0, max_digits=12, decimal_places=6, allow_inf_nan=False)]
-ModelTag = Annotated[str, StringConstraints(min_length=1, max_length=256, strip_whitespace=True)]
+ModelTag = Annotated[str, StringConstraints(min_length=1, max_length=256, pattern=r"^\S+$")]
 
 
 class TokenRates(BaseModel):
