@@ -3,7 +3,7 @@ import json
 from enum import StrEnum
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class ValidationStatus(StrEnum):
@@ -16,6 +16,14 @@ class ExactText(BaseModel):
     model_config = ConfigDict(extra="forbid")
     kind: Literal["exact_text"]
     expected: str = Field(strict=True, min_length=1, max_length=8000)
+
+
+    @field_validator("expected")
+    @classmethod
+    def reject_blank_expected(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("Expected text must contain non-whitespace characters")
+        return value
 
 
 class JsonObject(BaseModel):

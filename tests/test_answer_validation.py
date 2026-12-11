@@ -101,8 +101,18 @@ def test_concurrent_http_validation_and_atomic_finalization(tmp_path):
                 assert request["status"] == attempt["status"] == "succeeded"
                 assert request["prompt"] is request["prompt_fingerprint"] is request["final_response"] is None
                 assert attempt["validation_status"] == expected
-            invalid = await client.post("/gateway",json={"prompt":"invalid","answer_contract":{"kind":"unknown"}})
-            assert invalid.status_code == 422 and "invalid" not in calls
+            for contract in (
+                {"kind":"unknown"},
+                {"kind":"exact_text","expected":" \t\n"},
+                {"kind":"exact_text","expected":42},
+                {"kind":"json_object","required_keys":[42]},
+                {"kind":"json_object","unexpected":True},
+            ):
+                invalid = await client.post("/gateway",json={"prompt":"invalid","answer_contract":contract})
+                assert invalid.status_code == 422
+            assert "invalid" not in calls
+            with repository.database.connection() as db:
+                assert db.execute("SELECT count(*) FROM gateway_requests").fetchone()[0] == 3
 
             with repository.database.transaction() as db:
                 db.execute("""CREATE TRIGGER fail_finalization BEFORE UPDATE OF status ON gateway_requests
