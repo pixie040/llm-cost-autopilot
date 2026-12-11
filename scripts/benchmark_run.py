@@ -2,8 +2,6 @@
 import hashlib
 import json
 import os
-import platform
-import socket
 import uuid
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -13,7 +11,7 @@ from pathlib import Path
 import httpx
 
 from app.classifier.splitting import load_verified_snapshot, read_object, verify_split
-from app.llm import ModelUnavailable
+from app.llm import InferenceError, ModelUnavailable
 from scripts.benchmark_core import Config, fingerprint, generate, normalized, prompts
 from scripts.smoke_ollama import request_json
 
@@ -116,7 +114,7 @@ def leakage(rows: list[dict], preflight: Path | None) -> dict:
 def run(client: httpx.Client, path: Path, output: Path, cfg: Config, *, mode: str = "smoke",
         limit: int | None = None, resume: bool = False, retry: bool = False,
         preflight: Path | None = None, approval: Path | None = None) -> dict:
-    from scripts.benchmark_hardware import observation, schedule
+    from scripts.benchmark_hardware import hardware_snapshot, observation, schedule
     rows = prompts(path,cfg)
     if mode not in {"smoke","pilot","hardware"} or (retry and not resume):
         raise ValueError("Invalid mode or retry without resume")
@@ -135,7 +133,16 @@ def run(client: httpx.Client, path: Path, output: Path, cfg: Config, *, mode: st
     missing = [m for m in cfg.models if m not in tags]
     if missing:
         raise ModelUnavailable("Missing required model tags: "+", ".join(missing))
-    version = request_json(client,"GET","/api/version").get("version")
+    try:
+        version = request_json(client,"GET","/api/version").get("version")
+    except InferenceError:
+        version = None
+    quantization = {}
+    for item in models:
+        if item["name"] in cfg.models:
+            details = item.get("details")
+            level = details.get("quantization_level") if isinstance(details, dict) else None
+            quantization[item["name"]] = level if isinstance(level, str) and level.strip() else None
     identity = dict(version=cfg.version,input_sha256=sha(path),prompt_ids=[r["prompt_id"] for r in rows],
                     config=cfg.model_dump(),config_sha256=fingerprint(cfg.model_dump()),mode=mode,
                     models={m:tags[m] for m in cfg.models},ollama_version=version, leakage=guard)
@@ -165,7 +172,9 @@ def run(client: httpx.Client, path: Path, output: Path, cfg: Config, *, mode: st
             if output.exists() or manifest_path.exists():
                 raise FileExistsError("Existing experiment. Use --resume or a new location.")
             manifest = dict(run_id=uuid.uuid4().hex,experiment=identity,started=now(),
-                            hardware=dict(platform=platform.platform(),cpu=platform.processor(),host=socket.gethostname()),
+                            hardware=hardware_snapshot(client, ROOT),
+                            model_quantization=quantization, stream=False, num_gpu=0,
+                            output_budgets={r["prompt_id"]:r["max_output_tokens"] for r in rows},
                             execution_order=[[phase,m,r["prompt_id"]] for phase,m,r in plan],
                             result_path=str(output.resolve()),status="running")
             output.touch(exist_ok=False)
@@ -179,6 +188,9 @@ def run(client: httpx.Client, path: Path, output: Path, cfg: Config, *, mode: st
                 or record["attempt"] != latest.get(key,{}).get("attempt",0)+1):
                 raise ValueError("Inconsistent attempt history")
             latest[key] = record
+        if resume:
+            manifest.setdefault("resume_environments", []).append(dict(
+                observed_at=now(), hardware=hardware_snapshot(client, ROOT), model_quantization=quantization))
         manifest.update(status="running",completed=None)
         save(manifest_path,manifest)
         pending_path = Path(str(output)+".pending.json")
