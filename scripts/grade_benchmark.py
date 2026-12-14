@@ -15,7 +15,7 @@ from scripts.answer_checkers import (
     VERSION, Checker, GradeRequest, Specification, check, decode_json, requires_manual,
 )
 from scripts.benchmark_core import fingerprint
-from scripts.benchmark_run import locked, read_history, sha
+from scripts.benchmark_run import RETRYABLE, locked, read_history, sha
 
 Hash = Annotated[str, StringConstraints(pattern=r"^[a-f0-9]{64}$")]
 EXECUTION_FAILURES = {
@@ -88,9 +88,11 @@ def grade_attempt(row: dict, spec: PromptSpec) -> tuple[str, dict | None, bool]:
     status, answer = row.get("status"), row.get("raw_response")
     if not isinstance(status, str) or status in EXECUTION_FAILURES:
         return "INFRASTRUCTURE", None, False
+    if not isinstance(answer, str):
+        return "INFRASTRUCTURE", None, False
     if status == "completed" and (
-        not isinstance(answer, str) or row.get("done") is not True
-        or row.get("finish_reason") != "stop" or row.get("truncated") is not False
+        row.get("done") is not True or row.get("finish_reason") != "stop"
+        or row.get("truncated") is not False
     ):
         return "INFRASTRUCTURE", None, False
     if status in {"unknown", "truncated"}:
@@ -119,7 +121,7 @@ def grade_batch(results: Path, spec_path: Path) -> tuple[dict, dict[str, dict]]:
         raise ValueError("Experiment configuration fingerprint mismatch")
     exp_hash = fingerprint(experiment)
     expected = {tuple(key) for key in manifest["execution_order"]}
-    latest: dict[tuple, int] = {}
+    latest: dict[tuple, dict] = {}
     records: dict[str, dict] = {}
     grades = []
     for row in rows:
@@ -129,14 +131,18 @@ def grade_batch(results: Path, spec_path: Path) -> tuple[dict, dict[str, dict]]:
         spec = specs.prompts[row["prompt_id"]]
         attempt = row["attempt"]
         model_digest = experiment["models"][row["model"]]
-        if type(attempt) is not int or attempt != latest.get(key, 0) + 1:
+        previous = latest.get(key)
+        expected_attempt = previous["attempt"] + 1 if previous is not None else 1
+        if type(attempt) is not int or attempt != expected_attempt:
             raise ValueError("Duplicate, conflicting or out-of-order grade source")
+        if previous is not None and previous.get("status") not in RETRYABLE:
+            raise ValueError("Attempt history retries a terminal outcome")
         if (row["model_digest"] != model_digest or row["config_sha256"] != experiment["config_sha256"]
                 or fingerprint(row["prompt"]) != spec.prompt_sha256
                 or row["prompt_sha256"] != spec.prompt_sha256
                 or row["identity"] != fingerprint([row["prompt"], row["model"], model_digest, experiment])):
             raise ValueError("Attempt fingerprint, digest or specification mismatch")
-        latest[key] = attempt
+        latest[key] = row
         grade_id = fingerprint([manifest["run_id"], exp_hash, *key, attempt])
         disposition, result, manual = grade_attempt(row, spec)
         status = row.get("status")
@@ -159,10 +165,12 @@ def grade_batch(results: Path, spec_path: Path) -> tuple[dict, dict[str, dict]]:
                              "specification": spec.model_dump(mode="json")}
     if set(latest) != expected:
         raise ValueError("Finished run is missing scheduled attempts")
+    if manifest["latest_statuses"] != [row.get("status") for row in latest.values()]:
+        raise ValueError("Attempt history does not match the finished manifest")
     counts = Counter()
     for grade in grades:
         key = grade["phase"], grade["model"], grade["prompt_id"]
-        is_latest = grade["attempt"] == latest[key]
+        is_latest = grade["attempt"] == latest[key]["attempt"]
         disposition = grade["disposition"]
         grade["is_latest"] = is_latest
         grade["suitability_label"] = int(disposition == "PASS") if (

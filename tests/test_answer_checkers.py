@@ -221,13 +221,22 @@ def test_batch_fails_closed_for_invalid_sources(synthetic_run, corrupt):
 
 
 
+def update_attempt_fixture(results, rows):
+    results.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+    manifest_path = results.with_suffix(".jsonl.manifest.json")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    latest_statuses = {(row["phase"], row["model"], row["prompt_id"]): row["status"] for row in rows}
+    manifest["latest_statuses"] = list(latest_statuses.values())
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+
 def test_retries_and_incomplete_generation_remain_separate(synthetic_run):
     results, specs = synthetic_run
     rows = [json.loads(line) for line in results.read_text(encoding="utf-8").splitlines()]
     timeout = next(row for row in rows if row["status"] == "timeout")
     rows.append(timeout | {"attempt": 2, "status": "truncated", "raw_response": "17",
                            "done": True, "truncated": True, "finish_reason": "length"})
-    results.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+    update_attempt_fixture(results, rows)
     bundle, _ = grade_batch(results, specs)
     timeout, truncated = [grade for grade in bundle["grades"] if grade["model"] == "fixture:3"
                           and grade["prompt_id"] == "n"]
@@ -243,3 +252,40 @@ def test_output_creation_is_exclusive(tmp_path):
     with pytest.raises(FileExistsError):
         write_new(output, {"data": "replacement"})
     assert json.loads(output.read_text(encoding="utf-8")) == {"data": "original"}
+
+
+def test_batch_rejects_retry_after_completed_response(synthetic_run):
+    results, specs = synthetic_run
+    rows = [json.loads(line) for line in results.read_text(encoding="utf-8").splitlines()]
+    failed_answer = next(row for row in rows if row["raw_response"] == "18")
+    rows.append(failed_answer | {"attempt": 2, "raw_response": "17"})
+    update_attempt_fixture(results, rows)
+    with pytest.raises(ValueError, match="retries a terminal outcome"):
+        grade_batch(results, specs)
+
+
+def test_batch_rejects_missing_latest_retry(synthetic_run):
+    results, specs = synthetic_run
+    rows = [json.loads(line) for line in results.read_text(encoding="utf-8").splitlines()]
+    timeout = next(row for row in rows if row["status"] == "timeout")
+    rows.append(timeout | {"attempt": 2, "status": "truncated", "raw_response": "17"})
+    update_attempt_fixture(results, rows)
+    results.write_text("".join(json.dumps(row) + "\n" for row in rows[:-1]), encoding="utf-8")
+    with pytest.raises(ValueError, match="does not match the finished manifest"):
+        grade_batch(results, specs)
+
+
+@pytest.mark.parametrize("status", ["completed", "truncated", "unknown"])
+def test_missing_response_is_infrastructure_even_for_answer_bearing_status(synthetic_run, status):
+    results, specs = synthetic_run
+    rows = [json.loads(line) for line in results.read_text(encoding="utf-8").splitlines()]
+    affected = next(row for row in rows if row["raw_response"] == "18")
+    affected.update(status=status, raw_response=None)
+    update_attempt_fixture(results, rows)
+    bundle, _ = grade_batch(results, specs)
+    grade = next(grade for grade in bundle["grades"] if grade["prompt_id"] == affected["prompt_id"]
+                 and grade["model"] == affected["model"])
+    assert grade["execution_status"] == status
+    assert grade["disposition"] == "INFRASTRUCTURE"
+    assert grade["infrastructure_reason"] == "malformed_inference_record"
+    assert grade["suitability_label"] is None
