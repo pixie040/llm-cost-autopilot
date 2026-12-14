@@ -17,6 +17,7 @@ from app.llm import (
     ModelUnavailable,
 )
 from app.schemas import ModelResponse
+from app.llm.ollama_protocol import generation_payload, parse_generation
 
 SMOKE_PROMPT = "Explain the difference between a process and a thread with an example."
 KEEP_ALIVE = 0
@@ -93,37 +94,10 @@ def generate(
         client,
         "POST",
         "/api/generate",
-        payload={
-            "model": model,
-            "prompt": prompt,
-            "stream": False,
-            "keep_alive": KEEP_ALIVE,
-            "options": options,
-        },
+        payload=generation_payload(prompt, model, options, KEEP_ALIVE),
     )
     latency_ms = (perf_counter() - started) * 1000
-    if data.get("done") is not True:
-        raise MalformedResponse("Ollama did not return a completed generation")
-    try:
-        result = ModelResponse(
-            model=data["model"],
-            response=data["response"],
-            input_tokens=data.get("prompt_eval_count"),
-            output_tokens=data.get("eval_count"),
-            latency_ms=latency_ms,
-        )
-    except (KeyError, ValidationError) as exc:
-        raise MalformedResponse("Ollama returned invalid generation fields") from exc
-    if not result.response.strip():
-        raise MalformedResponse("Ollama returned a blank generation")
-    timings = {}
-    for field in ("load_duration", "prompt_eval_duration", "eval_duration", "total_duration"):
-        duration = data.get(field)
-        if duration is not None and (type(duration) is not int or duration < 0):
-            raise MalformedResponse(f"Ollama returned invalid {field}")
-        timings[field] = duration / 1_000_000 if duration is not None else None
-    return result, timings
-
+    return parse_generation(data, latency_ms)
 
 def probe_models(client: httpx.Client, models: list[str], settings: Settings) -> SmokeReport:
     options: dict[str, int | float] = {

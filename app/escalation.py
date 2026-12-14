@@ -33,6 +33,7 @@ class EscalationPolicy(Protocol):
 class ExperimentalEscalationPolicy:
     enabled: bool = False
     version: str = "experimental-validation-v1"
+    eligible_model: str = SMALL
 
     def decide(self, model: str, validation: AnswerValidation) -> EscalationReason:
         if not self.enabled:
@@ -41,7 +42,7 @@ class ExperimentalEscalationPolicy:
             return "validated"
         if validation.status == "UNVERIFIED":
             return "unverified"
-        if model != SMALL:
+        if model != self.eligible_model:
             return "ineligible_model"
         if (validation.rule, validation.reason) not in ELIGIBLE_FAILURES:
             return "ineligible_failure"

@@ -102,6 +102,10 @@ class AttemptSummary(BaseModel):
     simulated: bool
     latency_ms: float | None
     load_duration_ms: float | None
+    model_digest: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    total_duration_ms: float | None = None
+    prompt_eval_duration_ms: float | None = None
+    generation_duration_ms: float | None = None
     prompt_tokens: int | None
     completion_tokens: int | None
     finish_reason: str | None

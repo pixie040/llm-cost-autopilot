@@ -20,7 +20,7 @@ def database(tmp_path):
 def test_schema_and_closure(database):
     with database.connection() as connection:
         assert connection.execute("PRAGMA journal_mode").fetchone()[0] == "wal"
-        assert connection.execute("PRAGMA user_version").fetchone()[0] == 4
+        assert connection.execute("PRAGMA user_version").fetchone()[0] == 5
         assert connection.execute("PRAGMA foreign_keys").fetchone()[0] == 1
         names = {row[0] for row in connection.execute("SELECT name FROM sqlite_master")}
         assert {"gateway_requests", "inference_attempts", "gateway_requests_created_at"} <= names
@@ -47,7 +47,7 @@ def test_orphan_attempt_rejected(database):
 
 def test_round_trip_privacy_and_reopen(database):
     repository = GatewayRepository(database, store_prompts=True, store_responses=True)
-    prompt = "Unicode é\n' ); DROP TABLE gateway_requests; --"
+    prompt = "Unicode Ã©\n' ); DROP TABLE gateway_requests; --"
     key = str(uuid4())
     repository.create(key, prompt, simulated=True)
     decision = RoutingDecision(tier="simple", selected_model="fixture", reason="test")
@@ -104,5 +104,5 @@ def test_simultaneous_initialization_of_new_database(tmp_path):
     with ThreadPoolExecutor(max_workers=8) as pool:
         list(pool.map(initialize, range(8)))
     with Database(path).connection() as connection:
-        assert connection.execute("PRAGMA user_version").fetchone()[0] == 4
+        assert connection.execute("PRAGMA user_version").fetchone()[0] == 5
         assert connection.execute("SELECT count(*) FROM gateway_requests").fetchone()[0] == 0

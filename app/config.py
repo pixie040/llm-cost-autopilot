@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     gateway_shadow_pricing_path: Path | None = None
+    gateway_inference_mode: Literal["mock", "real"] = "mock"
+    gateway_model_registry: Path | None = None
     gateway_database_path: Path = Path("var/gateway.sqlite3")
     gateway_escalation_enabled: bool = False
     gateway_store_feedback_comments: bool = False
