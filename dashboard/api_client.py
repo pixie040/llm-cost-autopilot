@@ -9,7 +9,7 @@ from app.schemas.analytics import (
     AnalyticsCosts, AnalyticsModels, AnalyticsQuery, AnalyticsSummary, AnalyticsTimeseries, TimeseriesQuery,
 )
 from app.schemas.feedback import FeedbackInput, FeedbackRecord
-from app.schemas.gateway import GatewayRequest, GatewayResponse
+from app.schemas.gateway import GatewayRequest, GatewayResponse, GatewayStatus
 from app.schemas.history import AttemptPage, HistoryQuery, RequestDetail, RequestPage
 
 T = TypeVar("T", bound=BaseModel)
@@ -36,6 +36,8 @@ class Health(BaseModel):
 
 class APIClient:
     def __init__(self, base_url: str, *, transport: httpx.BaseTransport | None = None) -> None:
+        self.inference_mode: Literal["mock", "real"] | None = None
+        self.gateway_timeout = 200.0
         self.http = httpx.Client(base_url=base_url, timeout=httpx.Timeout(15, connect=2),
                                  trust_env=False, follow_redirects=False, transport=transport)
 
@@ -52,7 +54,7 @@ class APIClient:
                 method, path,
                 params=query.model_dump(mode="json", exclude_none=True) if query else None,
                 json=body.model_dump(mode="json", exclude_none=True) if body else None,
-                timeout=httpx.Timeout(200, connect=2) if method == "POST" else httpx.USE_CLIENT_DEFAULT,
+                timeout=httpx.Timeout(self.gateway_timeout, connect=2) if method == "POST" else httpx.USE_CLIENT_DEFAULT,
             )
         except httpx.TimeoutException as exc:
             text = "Request timed out. Check history before submitting again." if method == "POST" else "The backend did not respond in time."
@@ -72,6 +74,12 @@ class APIClient:
 
     def health(self) -> Health:
         return self.request("GET","/health",Health)
+
+    def status(self) -> GatewayStatus:
+        status = self.request("GET", "/gateway/status", GatewayStatus)
+        self.inference_mode = status.inference_mode
+        self.gateway_timeout = status.request_timeout_seconds
+        return status
 
     def gateway(self, prompt: GatewayRequest) -> GatewayResponse:
         return self.request("POST","/gateway",GatewayResponse,body=prompt)

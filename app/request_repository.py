@@ -8,6 +8,7 @@ from typing import Literal
 from app.answer_validation import AnswerValidation
 from app.database import Database, PersistenceError
 from app.schemas import ModelResponse, RoutingDecision
+from app.schemas.response import OllamaResponse
 
 
 def utc_now() -> str:
@@ -104,16 +105,23 @@ class GatewayRepository:
                         latency_ms: float | None, response: ModelResponse | None,
                         validation: AnswerValidation | None, error: tuple[str, str] | None) -> None:
         error_type, error_message = error or (None, None)
+        metrics = response if isinstance(response, OllamaResponse) else None
         require_pending(connection.execute(
             """UPDATE inference_attempts SET completed_at=?, status=?, latency_ms=?,
             prompt_tokens=?, completion_tokens=?, error_type=?, error_message=?,
-            validation_status=?, validation_rule=?, validation_reason=?, validator_version=?
+            validation_status=?, validation_rule=?, validation_reason=?, validator_version=?,
+            model_digest=?, total_duration_ms=?, load_duration_ms=?, prompt_eval_duration_ms=?,
+            generation_duration_ms=?, finish_reason=?, truncated=?
             WHERE request_id=? AND attempt_number=? AND status='pending'""",
-            (completed, "succeeded" if response is not None else "failed", latency_ms,
+            (completed, "succeeded" if response is not None else "failed", metrics.latency_ms if metrics else latency_ms,
              response.input_tokens if response else None, response.output_tokens if response else None,
              error_type, error_message, validation.status if validation else None,
              validation.rule if validation else None, validation.reason if validation else None,
-             validation.validator_version if validation else None, request_id, number),
+             validation.validator_version if validation else None,
+             metrics.model_digest if metrics else None, metrics.total_duration_ms if metrics else None,
+             metrics.load_duration_ms if metrics else None, metrics.prompt_eval_duration_ms if metrics else None,
+             metrics.generation_duration_ms if metrics else None, metrics.finish_reason if metrics else None,
+             metrics.truncated if metrics else None, request_id, number),
         ))
 
     def get_request(self, request_id: str) -> dict | None:

@@ -189,6 +189,8 @@ def test_v3_migration_and_conflict_preserve_existing_trace(tmp_path):
     key = seed_returned(app, selected=STRONG)
     with db.transaction() as conn:
         conn.execute("DROP TABLE request_feedback")
+        for column in ("model_digest", "total_duration_ms", "prompt_eval_duration_ms", "generation_duration_ms"):
+            conn.execute(f"ALTER TABLE inference_attempts DROP COLUMN {column}")
         conn.execute("PRAGMA user_version=3")
         conn.execute("CREATE TABLE request_feedback (existing TEXT)")
         before_request = tuple(conn.execute("SELECT * FROM gateway_requests").fetchone())
@@ -208,9 +210,9 @@ def test_v3_migration_and_conflict_preserve_existing_trace(tmp_path):
     with ThreadPoolExecutor(max_workers=8) as pool:
         list(pool.map(initialize, range(8)))
     with db.connection() as conn:
-        assert conn.execute("PRAGMA user_version").fetchone()[0] == 4
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == 5
         assert tuple(conn.execute("SELECT * FROM gateway_requests").fetchone()) == before_request
-        assert [tuple(row) for row in conn.execute("SELECT * FROM inference_attempts ORDER BY attempt_number")] == before_attempts
+        assert [tuple(row) for row in conn.execute("SELECT * FROM inference_attempts ORDER BY attempt_number")] == [(*row, None, None, None, None) for row in before_attempts]
     with pytest.raises(PersistenceError):
         with db.transaction() as conn:
             conn.execute("INSERT INTO request_feedback VALUES(?,3,'helpful',NULL,'x','x')",(key,))

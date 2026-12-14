@@ -16,14 +16,14 @@ def about() -> None:
     st.code(
         "Streamlit → FastAPI → M05 complexity prediction → experimental routing\n"
         "                                ↓\n"
-        "              Simulated answer → validation → optional escalation\n"
+        "              Mock or Ollama answer → validation → optional escalation\n"
         "                                ↓\n"
         "           SQLite requests, attempts and feedback → history + analytics",
         language=None,
     )
     st.subheader("How to read the results")
     st.markdown(
-        "- The current gateway simulates generation. The classifier predicts complexity. "
+        "- The gateway defaults to mock inference and supports opt-in local Ollama. The classifier predicts complexity. "
         "Suitability-based routing awaits paired capability evidence.\n"
         "- Validation assesses the declared text or JSON requirement. User ratings describe helpfulness.\n"
         "- Shadow costs use hypothetical rates and recorded token counts. Actual savings remain unverified.\n"
@@ -49,9 +49,9 @@ def main() -> None:
         st.header("LLM Cost Autopilot")
         destination = st.radio("Navigate",list(PAGES),key="page")
         connection = st.empty()
-        st.caption("Gateway mode: simulated")
+        mode_indicator = st.empty()
         st.caption("Routing: experimental · capability pilot pending")
-        st.caption("Global escalation setting: unavailable through the API")
+        escalation_indicator = st.empty()
         st.button("Check connection")
 
     try:
@@ -75,6 +75,13 @@ def main() -> None:
                 st.caption("For a different origin, set DASHBOARD_API_BASE_URL before launching Streamlit.")
             return
         connection.success("Backend connected")
+        try:
+            status = api.status()
+        except APIError:
+            mode_indicator.caption("Gateway mode: unavailable")
+        else:
+            mode_indicator.caption(f"Gateway mode: {status.inference_mode}")
+            escalation_indicator.caption(f"Escalation enabled: {status.escalation_enabled}")
         if destination == "About":
             about()
             return

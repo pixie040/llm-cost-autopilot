@@ -113,3 +113,7 @@ $env:DASHBOARD_API_BASE_URL = 'http://127.0.0.1:8000'
 ~~~
 
 Open http://127.0.0.1:8501. See the [M15 learning guide](docs/modules/M15.md) for the walkthrough, contract details and test commands.
+
+## Real Ollama gateway
+
+The gateway defaults to mock inference. See [M08-R](docs/modules/M08-R.md) for the opt-in local Ollama registry, Windows startup commands, and available metrics.

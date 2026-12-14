@@ -1,5 +1,6 @@
 from contextlib import asynccontextmanager
 from typing import Literal
+from urllib.parse import urlsplit
 
 from fastapi import FastAPI
 from pydantic import BaseModel
@@ -12,6 +13,8 @@ from app.database import Database
 from app.request_repository import GatewayRepository
 from app.feedback import router as feedback_router
 from app.gateway import router as gateway_router
+from app.llm.ollama_gateway import OllamaGateway
+from app.llm.registry import ModelRegistry
 from app.history import router as history_router
 
 
@@ -33,6 +36,22 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="LLM Cost Autopilot", lifespan=lifespan)
     settings = settings if settings is not None else get_settings()
     app.state.settings = settings
+    app.state.model_registry = None
+    app.state.ollama_gateway = None
+    if settings.gateway_inference_mode == "real":
+        url = urlsplit(str(settings.ollama_base_url))
+        if (url.scheme != "http" or url.hostname not in {"localhost", "127.0.0.1", "::1"}
+                or url.path not in {"", "/"} or url.username is not None
+                or url.query or url.fragment or settings.gateway_model_registry is None):
+            raise RuntimeError("Real inference requires a local Ollama URL and a model registry")
+        try:
+            registry = ModelRegistry.model_validate_json(
+                settings.gateway_model_registry.read_text(encoding="utf-8-sig")
+            )
+        except (OSError, ValueError):
+            raise RuntimeError("Invalid real gateway model registry") from None
+        app.state.model_registry = registry
+        app.state.ollama_gateway = OllamaGateway(str(settings.ollama_base_url), registry)
     app.state.gateway_repository = GatewayRepository(
         Database(settings.gateway_database_path),
         store_prompts=settings.gateway_store_prompts,

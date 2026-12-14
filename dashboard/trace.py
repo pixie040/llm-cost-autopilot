@@ -48,7 +48,7 @@ def feedback_controls(api: APIClient, request_id: UUID) -> None:
 
 def playground(api: APIClient) -> None:
     st.title("Prompt playground")
-    st.caption("Send one prompt through the simulated gateway. The current answer stays in this browser session.")
+    st.caption("Send one prompt through the gateway. The current answer stays in this browser session.")
     kind = st.selectbox("Answer contract", ["No contract", "Exact text", "JSON object"])
     with st.form("prompt_form"):
         prompt = st.text_area("Prompt", height=150, max_chars=MAX_PROMPT_LENGTH)
@@ -59,7 +59,10 @@ def playground(api: APIClient) -> None:
         if kind == "JSON object":
             keys = st.text_input("Required top-level keys", help="Separate keys with commas. Leave blank to check object structure only.")
             contract = {"kind":"json_object","required_keys":[key.strip() for key in keys.split(",") if key.strip()]}
-        submitted = st.form_submit_button("Run simulated request", type="primary")
+        label = {"mock": "Run simulated request", "real": "Run real request"}.get(
+            api.inference_mode, "Run request"
+        )
+        submitted = st.form_submit_button(label, type="primary")
     if submitted:
         try:
             payload = GatewayRequest.model_validate({"prompt":prompt,"answer_contract":contract})
@@ -83,7 +86,14 @@ def playground(api: APIClient) -> None:
         st.metric("Complexity", answer.predicted_complexity.value)
         st.metric("Complexity confidence", percent(answer.classifier_confidence))
         st.metric("Processing time", milliseconds(answer.processing_latency_ms))
-    st.text(f"Simulated · request {answer.request_id}")
+    st.caption("Simulated response" if answer.simulated else "Real Ollama response")
+    if not answer.simulated:
+        input_tokens = answer.input_tokens if answer.input_tokens is not None else "unavailable"
+        output_tokens = answer.output_tokens if answer.output_tokens is not None else "unavailable"
+        st.text(f"Input tokens: {input_tokens} / Output tokens: {output_tokens}")
+        st.text(f"Ollama wall time: {milliseconds(answer.inference_wall_ms)} / "
+                f"Server duration: {milliseconds(answer.total_duration_ms)}")
+    st.text(f"Request {answer.request_id}")
     st.text(f"Initial model: {escalation.initial_model if escalation else 'N/A'}")
     st.text(f"Returned model: {answer.selected_model}")
     st.text(answer.routing_reason)

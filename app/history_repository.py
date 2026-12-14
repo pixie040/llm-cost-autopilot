@@ -28,7 +28,8 @@ REQUEST_SOURCE = """
 """
 ATTEMPTS_SQL = """
     SELECT attempt_id, attempt_number, model_name, started_at, completed_at,
-           status, simulated, latency_ms, load_duration_ms, prompt_tokens, completion_tokens,
+           status, simulated, latency_ms, load_duration_ms, model_digest, total_duration_ms,
+           prompt_eval_duration_ms, generation_duration_ms, prompt_tokens, completion_tokens,
            finish_reason, truncated, validation_status, validation_rule, validation_reason,
            validator_version, error_type
     FROM inference_attempts WHERE request_id=? ORDER BY attempt_number LIMIT ? OFFSET ?

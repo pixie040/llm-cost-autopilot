@@ -36,6 +36,22 @@ class GatewayResponse(BaseModel):
     routing_policy_version: str
     generated_response: str
     processing_latency_ms: float = Field(ge=0, allow_inf_nan=False)
-    simulated: Literal[True]
+    simulated: bool
+    input_tokens: int | None = None
+    output_tokens: int | None = None
+    model_digest: str | None = None
+    inference_wall_ms: float | None = None
+    total_duration_ms: float | None = None
+    load_duration_ms: float | None = None
+    prompt_eval_duration_ms: float | None = None
+    generation_duration_ms: float | None = None
+    finish_reason: str | None = None
+    truncated: bool | None = None
     answer_validation: AnswerValidation
     escalation: EscalationDetails | None = None
+
+
+class GatewayStatus(BaseModel):
+    inference_mode: Literal["mock", "real"]
+    escalation_enabled: bool
+    request_timeout_seconds: float
